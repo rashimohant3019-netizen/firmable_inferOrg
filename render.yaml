@@ -1,0 +1,10 @@
+﻿services:
+  - type: web
+    name: org-chart-inference-explorer
+    runtime: python
+    plan: free
+    buildCommand: python infer_org.py
+    startCommand: python app.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
