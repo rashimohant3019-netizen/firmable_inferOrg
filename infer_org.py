@@ -524,7 +524,7 @@ def main(data_dir: str = "data") -> None:
     print(f"\nExported '{output_path}' with strict and best_effort predictions.")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":   
     import argparse
     parser = argparse.ArgumentParser(description="Infer organizational reporting lines.")
     parser.add_argument("--data-dir", default="data", help="Directory containing companies.json, employees_noisy.csv and ground_truth.csv")
