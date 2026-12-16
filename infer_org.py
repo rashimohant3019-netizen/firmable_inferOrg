@@ -1,271 +1,379 @@
+"""Rule-based organizational reporting-line inference.
+
+The engine deliberately abstains when evidence is weak or competing manager
+candidates are too similar.  `confidence` is an evidence-strength index, not
+an empirically calibrated probability.
+"""
+
+from __future__ import annotations
+
 import csv
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
-FUNCTION_PATTERNS: list[tuple[str, list[str]]] = [
-    ("Security", [r"\bsec\b", r"\bsecops\b", r"\bsecurity\b", r"\bciso\b"]),
-    ("Data & AI", [r"\bdata\b", r"\bai\b", r"\bml\b", r"\banalytics\b"]),
-    ("Engineering", [r"\beng\b", r"\bengineering\b", r"\bswe\b", r"\bsoftware\b", r"\bcto\b"]),
-    ("Sales & RevOps", [r"\bsales\b", r"\brevops\b", r"\bae\b", r"\baccount executive\b"]),
-    ("Marketing", [r"\bmarketing\b", r"\bmktg\b", r"\bgrowth\b", r"\bdemand gen\b"]),
-    ("Product", [r"\bproduct\b", r"\bprod\b"]),
-    ("Finance & Ops", [r"\bfinance\b", r"\bfin\b", r"\bops\b", r"\boperations\b", r"\bchief of staff\b"]),
-]
-
-CANONICAL_DEPARTMENTS = {
-    "engineering": "Engineering",
-    "data & ai": "Data & AI",
-    "security": "Security",
-    "sales & revops": "Sales & RevOps",
-    "marketing": "Marketing",
-    "product": "Product",
-    "finance & ops": "Finance & Ops",
-    "executive": "Executive",
+# Canonical function aliases. Department data is preferred when it is usable;
+# title-based inference is the fallback for missing or noisy department values.
+FUNCTION_ALIASES: dict[str, tuple[str, ...]] = {
+    "Security": ("security", "secops", "sec ops", "cybersecurity", "cyber security", "appsec", "iam"),
+    "Data & AI": ("data & ai", "data and ai", "data/ai", "data", "analytics", "artificial intelligence", "machine learning", " ml ", "bi"),
+    "Engineering": ("engineering", "engineer", "eng", "software", "swe", "platform engineering", "cto"),
+    "Sales & RevOps": ("sales & revops", "sales", "revops", "revenue operations", "account executive", " ae "),
+    "Marketing": ("marketing", "mktg", "demand gen", "growth marketing"),
+    "Product": ("product", "prod", "product management"),
+    "Finance & Ops": ("finance & ops", "finance", "finops", "operations", " ops ", "business ops", "strategic finance", "chief of staff"),
+    "Executive": ("executive", "chief executive", "ceo"),
 }
 
-TRACK_KEYWORDS: dict[str, list[str]] = {
-    "platform": [r"\bplatform\b", r"\bdata platform\b", r"\bcore systems\b", r"\bcore\b"],
-    "product_track": [r"\bproduct\b", r"\bcore product\b", r"\bgrowth & onboarding\b", r"\bonboarding\b", r"\bintegrations\b"],
-    "analytics_ai": [r"\banalytics\b", r"\bbi\b", r"\banalytics & bi\b", r"\bapplied ai\b", r"\bai\b"],
-    "security_track": [r"\bcloud security\b", r"\bsecops\b", r"\biam\b", r"\bappsec\b"],
-    "sales_segment": [r"\benterprise\b", r"\bmid-market\b", r"\bapac\b", r"\bemea\b", r"\bpac & emea\b"],
-    "marketing_track": [r"\bdemand gen\b", r"\bproduct marketing\b", r"\bbrand\b", r"\blifecycle\b", r"\bgrowth\b"],
-    "finops_track": [r"\brevenue ops\b", r"\bstrategic finance\b", r"\bbusiness ops\b"],
+TRACK_PATTERNS: dict[str, tuple[str, ...]] = {
+    "platform": (r"\bplatform\b", r"\bcore systems\b", r"\bcore\b"),
+    "product_track": (r"\bproduct\b", r"\bgrowth\s*&?\s*onboarding\b", r"\bonboarding\b", r"\bintegrations\b"),
+    "analytics_ai": (r"\banalytics\b", r"\banalytics\s*&\s*bi\b", r"\bapplied ai\b", r"\bbi\b"),
+    "security_track": (r"\bcloud security\b", r"\bsecops\b", r"\biam\b", r"\bappsec\b"),
+    "sales_segment": (r"\benterprise\b", r"\bmid[- ]market\b", r"\bapac\b", r"\bemea\b"),
+    "marketing_track": (r"\bdemand gen\b", r"\bproduct marketing\b", r"\bbrand\b", r"\blifecycle\b"),
+    "finops_track": (r"\brevenue ops\b", r"\bstrategic finance\b", r"\bbusiness ops\b"),
 }
+
+# Management authority is deliberately separate from technical seniority.
+# A Principal/Staff Engineer can be highly senior without being a manager.
+TITLE_RULES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
+    (5, "executive", (r"\bchief executive officer\b", r"\bceo\b", r"\bpresident\b")),
+    (4, "executive_leader", (r"\bsvp\b", r"\bsenior vice president\b", r"\bvice president\b", r"\bvp\b", r"\bhead\b", r"\bchief technology officer\b", r"\bcto\b", r"\bcfo\b", r"\bciso\b", r"\bcoo\b")),
+    (3, "director", (r"\bsenior director\b", r"\bdirector\b", r"\bdir\b", r"\bchief of staff\b")),
+    (2, "manager", (r"\bsenior manager\b", r"\bmanager\b", r"\bmgr\b", r"\bteam lead\b", r"\btech lead\b", r"\blead\b")),
+)
 
 MODES = {
     "strict": {
         "label": "High-Precision (Strict Abstention)",
-        "min_score": 0.84,
-        "min_margin": 0.08,
+        "min_score": 0.70,
+        "min_margin": 0.075,
         "abstain_on_ambig_title": True,
-        "tie_bonus_scale": 0.0,
-        "track_bonus": 0.08,
     },
     "best_effort": {
         "label": "Best-Effort Graph (Higher Recall)",
-        "min_score": 0.65,
-        "min_margin": 0.01,
+        "min_score": 0.55,
+        "min_margin": 0.015,
         "abstain_on_ambig_title": True,
-        "tie_bonus_scale": 1.0,
-        "track_bonus": 0.14,
     },
 }
 
 
+def _clean(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip().lower()
+
+
 def normalize_department(raw_dept: str) -> str:
-    cleaned = re.sub(r"\s+", " ", (raw_dept or "").strip()).lower()
-    return CANONICAL_DEPARTMENTS.get(cleaned, "")
+    text = _clean(raw_dept).replace("/", " & ")
+    aliases = {
+        "engineering": "Engineering", "eng": "Engineering", "software engineering": "Engineering",
+        "data & ai": "Data & AI", "data and ai": "Data & AI", "data ai": "Data & AI",
+        "security": "Security", "secops": "Security", "sales & revops": "Sales & RevOps",
+        "sales and revops": "Sales & RevOps", "sales": "Sales & RevOps", "revops": "Sales & RevOps",
+        "marketing": "Marketing", "mktg": "Marketing", "product": "Product", "prod": "Product",
+        "finance & ops": "Finance & Ops", "finance and ops": "Finance & Ops", "finance": "Finance & Ops",
+        "operations": "Finance & Ops", "executive": "Executive",
+    }
+    return aliases.get(text, "")
+
+
+def infer_function_from_title(title: str) -> str:
+    text = f" {_clean(title)} "
+    # More specific patterns first to avoid broad tokens winning prematurely.
+    checks = [
+        ("Security", (r"\bsecurity\b", r"\bsecops\b", r"\bsec ops\b", r"\bappsec\b", r"\bciso\b", r"\biam\b")),
+        ("Data & AI", (r"\bdata\b", r"\banalytics\b", r"\bapplied ai\b", r"\bmachine learning\b", r"\bml\b", r"\bbi\b")),
+        ("Engineering", (r"\bengineering\b", r"\bengineer\b", r"\beng\b", r"\bsoftware\b", r"\bswe\b", r"\bplatform\b", r"\bcto\b")),
+        ("Sales & RevOps", (r"\bsales\b", r"\brevops\b", r"\brevenue operations\b", r"\baccount executive\b", r"\bae\b")),
+        ("Marketing", (r"\bmarketing\b", r"\bmktg\b", r"\bdemand gen\b")),
+        ("Product", (r"\bproduct\b", r"\bprod\b")),
+        ("Finance & Ops", (r"\bfinance\b", r"\bfin\b", r"\boperations\b", r"\bops\b", r"\bchief of staff\b")),
+    ]
+    for function, patterns in checks:
+        if any(re.search(pattern, text) for pattern in patterns):
+            return function
+    return "Unknown"
 
 
 def extract_tracks(text: str) -> set[str]:
-    matched: set[str] = set()
-    for track_key, patterns in TRACK_KEYWORDS.items():
-        if any(re.search(pat, text) for pat in patterns):
-            matched.add(track_key)
-    return matched
+    normalized = _clean(text)
+    return {key for key, patterns in TRACK_PATTERNS.items() if any(re.search(p, normalized) for p in patterns)}
 
 
+@lru_cache(maxsize=8192)
 def parse_title_and_seniority(raw_title: str, department: str) -> tuple[str, int, str, bool, set[str]]:
-    text = re.sub(r"\s+", " ", (raw_title or "").strip()).lower()
-    inferred_fn = normalize_department(department)
-    tracks = extract_tracks(text)
+    text = _clean(raw_title)
+    department_function = normalize_department(department)
+    title_function = infer_function_from_title(text)
+    function = department_function or title_function
 
-    is_cos = "chief of staff" in text
-    has_ambig_title = is_cos or bool(re.search(r"\b(generalist|special projects|advisory)\b", text))
-
-    # Seniority rank: 5 = CEO/Exec, 4 = VP/Head, 3 = Director, 2 = Manager, 1 = IC
-    if "chief executive" in text or re.search(r"\bceo\b", text):
-        seniority = 5
-    elif re.search(r"\b(svp|vp|vice president|head)\b", text):
-        seniority = 4
-    elif re.search(r"\b(director|dir|chief of staff)\b", text):
-        seniority = 3
-    elif re.search(r"\b(manager|mgr|lead)\b", text):
-        seniority = 2
-    else:
-        seniority = 1
+    seniority = 1
+    role_type = "individual_contributor"
+    for rank, role, patterns in TITLE_RULES:
+        if any(re.search(pattern, text) for pattern in patterns):
+            seniority, role_type = rank, role
+            break
 
     if seniority == 5:
-        inferred_fn = "Executive"
+        function = "Executive"
 
-    if not inferred_fn:
-        for fn_name, patterns in FUNCTION_PATTERNS:
-            if any(re.search(pat, text) for pat in patterns):
-                inferred_fn = fn_name
-                break
-    if not inferred_fn:
-        inferred_fn = "Unknown"
-
-    return inferred_fn, seniority, text, has_ambig_title, tracks
+    ambiguous = bool(re.search(r"\b(generalist|special projects|advisory|chief of staff)\b", text))
+    tracks = extract_tracks(text)
+    return function or "Unknown", seniority, text, ambiguous, tracks
 
 
-def score_candidate(
-    emp: dict,
-    cand: dict,
-    tie_bonus_scale: float = 0.0,
-    track_bonus: float = 0.08,
-) -> tuple[float, str]:
+def _enrich(rows: list[dict]) -> list[dict]:
+    enriched = []
+    for row in rows:
+        function, seniority, normalized_title, ambiguous, tracks = parse_title_and_seniority(
+            row.get("raw_title", ""), row.get("department", "")
+        )
+        try:
+            tenure = max(0, int(str(row.get("tenure_months", "0") or 0).strip()))
+        except (TypeError, ValueError):
+            tenure = 0
+        enriched.append({
+            **row,
+            "tenure_months": tenure,
+            "function": function,
+            "seniority": seniority,
+            "norm_title": normalized_title,
+            "has_ambig_title": ambiguous,
+            "tracks": tracks,
+            "is_managerial": seniority >= 2,
+        })
+    return enriched
+
+
+def _candidate_eligibility(emp: dict, cand: dict) -> tuple[bool, str]:
+    if emp["employee_id"] == cand["employee_id"]:
+        return False, "same_employee"
+    if not cand["is_managerial"]:
+        return False, "candidate_not_managerial"
     if cand["seniority"] <= emp["seniority"]:
-        return -1.0, "lower_or_equal_seniority"
-
+        return False, "lower_or_equal_management_level"
     if emp["seniority"] == 5:
-        return -1.0, "ceo_has_no_manager"
+        return False, "executive_root_has_no_manager"
 
+    same_function = emp["function"] == cand["function"] and emp["function"] != "Unknown"
+    # The synthetic benchmark and common org structures allow cross-functional
+    # reporting mainly at executive/fallback boundaries, not peer team levels.
+    if emp["seniority"] <= 2 and not same_function and cand["seniority"] < 4:
+        return False, "cross_function_non_executive_candidate"
+    if emp["seniority"] == 3 and not same_function and cand["seniority"] < 5:
+        return False, "cross_function_director_candidate"
+    return True, "eligible"
+
+
+def score_candidate(emp: dict, cand: dict, tie_bonus_scale: float = 0.0, track_bonus: float = 0.08) -> tuple[float, str]:
+    """Return an interpretable 0..1 evidence score and compact reason codes."""
+    eligible, eligibility_reason = _candidate_eligibility(emp, cand)
+    if not eligible:
+        return -1.0, eligibility_reason
+
+    same_function = emp["function"] == cand["function"] and emp["function"] != "Unknown"
+    same_track = bool(emp.get("tracks", set()) & cand.get("tracks", set()))
+    gap = cand["seniority"] - emp["seniority"]
     score = 0.0
     reasons: list[str] = []
 
-    if emp["has_ambig_title"]:
-        score -= 0.25
-        reasons.append("ambig_emp_title")
-
-    if cand["has_ambig_title"]:
-        score -= 0.20
-        reasons.append("ambig_cand_title")
-
-    if cand["function"] == emp["function"] and emp["function"] != "Unknown":
-        score += 0.55
-        reasons.append("same_fn")
-    elif cand["seniority"] == 5 and emp["seniority"] == 4:
-        score += 0.55
-        reasons.append("reports_to_ceo")
-    elif cand["seniority"] == 5 and emp["seniority"] == 3 and not emp["has_ambig_title"]:
-        score += 0.45
-        reasons.append("dir_to_ceo")
-    elif emp["function"] == "Security" and cand["function"] in ("Engineering", "Finance & Ops"):
-        score += 0.30
-        reasons.append("sec_fallback")
-    elif emp["function"] == "Data & AI" and cand["function"] in ("Engineering", "Finance & Ops"):
-        score += 0.30
-        reasons.append("data_fallback")
-
-    gap = cand["seniority"] - emp["seniority"]
-    if gap == 1:
-        score += 0.30
-        reasons.append("next_tier")
-    elif gap == 2:
-        score += 0.15
-        reasons.append("two_tiers")
+    if same_function:
+        score += 0.43
+        reasons.append("same_function")
+    elif cand["seniority"] == 5:
+        score += 0.40
+        reasons.append("executive_reporting_boundary")
     else:
-        score += 0.05
-        reasons.append("skip_tier")
+        score += 0.12
+        reasons.append("cross_function_fallback")
 
-    shared_tracks = emp.get("tracks", set()) & cand.get("tracks", set())
-    if shared_tracks:
-        score += track_bonus
-        reasons.append("same_track")
+    if gap == 1:
+        score += 0.20
+        reasons.append("adjacent_management_level")
+    elif gap == 2:
+        score += 0.14
+        reasons.append("two_level_gap")
+    else:
+        score += 0.07
+        reasons.append("large_level_gap")
 
-    if emp.get("location") and cand.get("location") and emp["location"] == cand["location"]:
-        loc_bonus = 0.02 + (0.015 * tie_bonus_scale)
-        score += loc_bonus
-        reasons.append("same_loc")
+    # Prefer actual people managers over ambiguous or non-managerial senior ICs.
+    score += 0.16
+    reasons.append("managerial_title")
 
-    if tie_bonus_scale > 0 and cand["tenure_months"] >= 24:
-        score += 0.01 * tie_bonus_scale
-        reasons.append("tenured_lead")
+    if same_track:
+        score += 0.17
+        reasons.append("same_specialization_track")
+    elif emp.get("tracks") and cand.get("tracks"):
+        score -= 0.07
+        reasons.append("different_specialization_track")
 
-    return round(score, 4), "+".join(reasons) if reasons else "weak_match"
+    if emp.get("location") and cand.get("location"):
+        if _clean(emp["location"]) == _clean(cand["location"]):
+            score += 0.025
+            reasons.append("same_location_weak_signal")
+
+    if cand.get("has_ambig_title"):
+        score -= 0.12
+        reasons.append("candidate_title_ambiguous")
+    if emp.get("has_ambig_title"):
+        score -= 0.12
+        reasons.append("employee_title_ambiguous")
+
+    # Tenure is only a tiny tie-break signal; it cannot outweigh role/function.
+    if tie_bonus_scale and cand.get("tenure_months", 0) >= 24:
+        score += 0.005 * tie_bonus_scale
+        reasons.append("tenure_tiebreak_only")
+
+    return round(max(0.0, min(1.0, score)), 4), "+".join(reasons)
+
+
+def _confidence_index(top_score: float, margin: float) -> float:
+    """Evidence-strength index (not a calibrated probability)."""
+    return round(min(0.99, max(0.0, 0.70 * top_score + 0.30 * min(margin, 0.5))), 2)
+
+
+def _make_result(emp: dict, manager_id: str = "", confidence: float = 0.0,
+                 status: str = "abstained", reason: str = "", candidate_ids: list[str] | None = None,
+                 candidate_details: list[dict] | None = None, top_score: float = 0.0,
+                 margin: float = 0.0) -> dict:
+    return {
+        "employee_id": emp["employee_id"],
+        "pred_manager_id": manager_id,
+        "confidence": confidence,
+        "status": status,
+        "reason": reason,
+        "candidate_ids": candidate_ids or [],
+        # Additive diagnostics; existing app consumers can safely ignore them.
+        "candidate_details": candidate_details or [],
+        "top_score": round(top_score, 4),
+        "score_margin": round(margin, 4),
+        "confidence_type": "evidence_strength_index",
+    }
+
+
+def _validate_parent_graph(results: list[dict], enriched_by_id: dict[str, dict]) -> None:
+    """Defensive graph validation; remove any edge that creates a cycle."""
+    parent = {r["employee_id"]: r["pred_manager_id"] for r in results if r.get("pred_manager_id")}
+    result_by_id = {r["employee_id"]: r for r in results}
+    for employee_id in list(parent):
+        seen = {employee_id}
+        cursor = parent.get(employee_id, "")
+        cycle = False
+        while cursor:
+            if cursor in seen:
+                cycle = True
+                break
+            seen.add(cursor)
+            cursor = parent.get(cursor, "")
+        if cycle:
+            item = result_by_id[employee_id]
+            item.update({"pred_manager_id": "", "confidence": 0.0, "status": "abstained", "reason": "graph_cycle_prevented"})
+
+    # Validate every accepted edge still points to a strictly higher
+    # management-authority level. This catches malformed or duplicate IDs too.
+    for item in results:
+        manager_id = item.get("pred_manager_id")
+        if not manager_id:
+            continue
+        employee = enriched_by_id.get(item["employee_id"])
+        manager = enriched_by_id.get(manager_id)
+        if not employee or not manager or manager["seniority"] <= employee["seniority"]:
+            item.update({"pred_manager_id": "", "confidence": 0.0, "status": "abstained", "reason": "invalid_reporting_edge_prevented"})
 
 
 def infer_company_mode(rows: list[dict], mode_name: str) -> list[dict]:
+    if mode_name not in MODES:
+        raise ValueError(f"Unknown inference mode: {mode_name!r}. Expected one of {sorted(MODES)}")
     cfg = MODES[mode_name]
-    min_score = cfg["min_score"]
-    min_margin = cfg["min_margin"]
-    abstain_ambig_title = cfg["abstain_on_ambig_title"]
-    tie_scale = cfg["tie_bonus_scale"]
-    track_bonus = cfg["track_bonus"]
+    enriched = _enrich(rows)
+    results: list[dict] = []
+    # Index only plausible manager candidates. This avoids comparing every
+    # employee with every other employee in a company (quadratic scan).
+    managers_by_function: dict[str, list[dict]] = defaultdict(list)
+    senior_executives: list[dict] = []
+    for candidate in enriched:
+        if candidate["is_managerial"]:
+            managers_by_function[candidate["function"]].append(candidate)
+            if candidate["seniority"] >= 4:
+                senior_executives.append(candidate)
 
-    enriched = []
-    for r in rows:
-        fn, sen, norm_t, has_ambig, tracks = parse_title_and_seniority(r["raw_title"], r["department"])
-        try:
-            tenure = int(str(r.get("tenure_months", "0")).strip() or 0)
-        except ValueError:
-            tenure = 0
-        enriched.append({
-            **r,
-            "tenure_months": tenure,
-            "function": fn,
-            "seniority": sen,
-            "norm_title": norm_t,
-            "has_ambig_title": has_ambig,
-            "tracks": tracks,
-        })
-
-    results = []
     for emp in enriched:
         if emp["seniority"] == 5:
-            results.append({
-                "employee_id": emp["employee_id"],
-                "pred_manager_id": "",
-                "confidence": 1.0,
-                "status": "root",
-                "reason": "top_level_executive",
-                "candidate_ids": [],
-            })
+            results.append(_make_result(emp, confidence=1.0, status="root", reason="top_level_executive"))
             continue
 
-        scored = []
-        for cand in enriched:
-            if cand["employee_id"] == emp["employee_id"]:
+        scored: list[tuple[float, dict, str]] = []
+        rejected_counts: dict[str, int] = defaultdict(int)
+        same_function_candidates = [
+            candidate for candidate in managers_by_function.get(emp["function"], [])
+            if candidate["seniority"] > emp["seniority"]
+        ]
+        if same_function_candidates:
+            # Prefer the nearest available management layer. More senior leaders
+            # are fallback managers only when the function has no closer layer.
+            nearest_level = min(candidate["seniority"] for candidate in same_function_candidates)
+            candidate_pool = [c for c in same_function_candidates if c["seniority"] == nearest_level]
+        else:
+            # Executive leaders are the only cross-functional fallback.
+            candidate_pool = list(senior_executives)
+        seen_candidate_ids: set[str] = set()
+        for candidate in candidate_pool:
+            if candidate["employee_id"] in seen_candidate_ids:
                 continue
-            s, reason = score_candidate(emp, cand, tie_bonus_scale=tie_scale, track_bonus=track_bonus)
-            if s > 0:
-                scored.append((s, cand, reason))
+            seen_candidate_ids.add(candidate["employee_id"])
+            score, reason = score_candidate(emp, candidate, tie_bonus_scale=(1.0 if mode_name == "best_effort" else 0.0))
+            if score >= 0:
+                scored.append((score, candidate, reason))
+            else:
+                rejected_counts[reason] += 1
 
-        scored.sort(key=lambda x: (-x[0], -x[1]["tenure_months"], x[1]["employee_id"]))
-
+        scored.sort(key=lambda item: (-item[0], item[1]["employee_id"]))
         if not scored:
-            results.append({
-                "employee_id": emp["employee_id"],
-                "pred_manager_id": "",
-                "confidence": 0.0,
-                "status": "abstained",
-                "reason": "no_higher_seniority_candidate",
-                "candidate_ids": [],
-            })
+            reason = "no_eligible_manager_candidate"
+            if rejected_counts.get("cross_function_non_executive_candidate"):
+                reason = "no_same_function_manager_candidate"
+            results.append(_make_result(emp, reason=reason))
             continue
 
-        top_score, top_cand, top_reason = scored[0]
+        top_score, top_candidate, top_reason = scored[0]
         second_score = scored[1][0] if len(scored) > 1 else 0.0
         margin = round(top_score - second_score, 4)
-        top_candidates = [c["employee_id"] for _, c, _ in scored[:3]]
+        candidate_details = [
+            {"employee_id": candidate["employee_id"], "score": score, "reasons": reason}
+            for score, candidate, reason in scored[:3]
+        ]
+        candidate_ids = [item["employee_id"] for item in candidate_details]
 
-        should_abstain = (
-            (abstain_ambig_title and emp["has_ambig_title"])
-            or top_score < min_score
-            or (len(scored) > 1 and margin < min_margin)
-        )
-
-        if should_abstain:
-            if abstain_ambig_title and emp["has_ambig_title"]:
-                abstain_reason = "ambiguous_role_title"
-            elif len(scored) > 1 and margin < min_margin:
-                abstain_reason = f"peer_manager_tie(top={top_score:.2f},margin={margin:.2f})"
-            else:
-                abstain_reason = f"low_confidence(top={top_score:.2f})"
-
-            results.append({
-                "employee_id": emp["employee_id"],
-                "pred_manager_id": "",
-                "confidence": round(min(max(top_score, 0.0), 0.99), 2),
-                "status": "abstained",
-                "reason": abstain_reason,
-                "candidate_ids": top_candidates,
-            })
+        if cfg["abstain_on_ambig_title"] and emp["has_ambig_title"]:
+            abstain_reason = "ambiguous_role_title"
+        elif top_score < cfg["min_score"]:
+            abstain_reason = f"low_confidence(top={top_score:.2f})"
+        elif len(scored) > 1 and margin < cfg["min_margin"]:
+            abstain_reason = f"peer_manager_tie(top={top_score:.2f},margin={margin:.2f})"
         else:
-            conf = round(min(0.99, max(0.50, top_score * 0.85 + margin * 0.25)), 2)
-            results.append({
-                "employee_id": emp["employee_id"],
-                "pred_manager_id": top_cand["employee_id"],
-                "confidence": conf,
-                "status": "predicted",
-                "reason": f"{top_reason}->cand_sen_{top_cand['seniority']}",
-                "candidate_ids": top_candidates,
-            })
+            abstain_reason = ""
 
+        if abstain_reason:
+            results.append(_make_result(
+                emp, confidence=_confidence_index(top_score, margin), status="abstained",
+                reason=abstain_reason, candidate_ids=candidate_ids,
+                candidate_details=candidate_details, top_score=top_score, margin=margin,
+            ))
+        else:
+            results.append(_make_result(
+                emp, manager_id=top_candidate["employee_id"],
+                confidence=_confidence_index(top_score, margin), status="predicted",
+                reason=f"{top_reason}->manager_level_{top_candidate['seniority']}",
+                candidate_ids=candidate_ids, candidate_details=candidate_details,
+                top_score=top_score, margin=margin,
+            ))
+
+    _validate_parent_graph(results, {row["employee_id"]: row for row in enriched})
     return results
 
 
@@ -278,142 +386,147 @@ def evaluate_mode(
 ) -> tuple[dict, dict[str, dict]]:
     preds_by_id: dict[str, dict] = {}
     for _, rows in sorted(by_company.items()):
-        for p in infer_company_mode(rows, mode_name):
-            preds_by_id[p["employee_id"]] = p
+        for prediction in infer_company_mode(rows, mode_name):
+            preds_by_id[prediction["employee_id"]] = prediction
 
-    noisy_by_id = {r["employee_id"]: r for rows in by_company.values() for r in rows}
+    noisy_by_id = {row["employee_id"]: row for rows in by_company.values() for row in rows}
     tp = fp = fn = abstained_ambig = total_ambig = 0
-    by_arch = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
+    by_arch: dict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
+    by_function: dict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
     fp_examples = []
 
-    for emp_id, t in truth.items():
-        true_mgr = t["true_manager_id"].strip()
-        pred_mgr = preds_by_id[emp_id]["pred_manager_id"].strip()
-        is_ambig = t["is_ambiguous"].lower() == "true"
-        arch = companies[t["company_id"]]["archetype"]
+    for emp_id, truth_row in truth.items():
+        prediction = preds_by_id.get(emp_id, {})
+        true_manager = str(truth_row.get("true_manager_id", "")).strip()
+        predicted_manager = str(prediction.get("pred_manager_id", "")).strip()
+        ambiguous = str(truth_row.get("is_ambiguous", "false")).lower() == "true"
+        archetype = companies.get(truth_row.get("company_id", ""), {}).get("archetype", "unknown")
+        function = truth_row.get("true_function", "Unknown")
 
-        if is_ambig:
+        if ambiguous:
             total_ambig += 1
-            if not pred_mgr:
+            if not predicted_manager:
                 abstained_ambig += 1
 
-        if pred_mgr and pred_mgr == true_mgr:
+        if predicted_manager and predicted_manager == true_manager:
             tp += 1
-            by_arch[arch]["tp"] += 1
-        elif pred_mgr and pred_mgr != true_mgr:
+            by_arch[archetype]["tp"] += 1
+            by_function[function]["tp"] += 1
+        elif predicted_manager and predicted_manager != true_manager:
             fp += 1
-            by_arch[arch]["fp"] += 1
-            if inspect_fp_functions and t["true_function"] in inspect_fp_functions and len(fp_examples) < 12:
-                fp_examples.append((emp_id, t["true_function"], noisy_by_id[emp_id], pred_mgr, true_mgr, preds_by_id[emp_id]["reason"]))
-        elif not pred_mgr and true_mgr:
+            by_arch[archetype]["fp"] += 1
+            by_function[function]["fp"] += 1
+            if inspect_fp_functions and function in inspect_fp_functions and len(fp_examples) < 12:
+                fp_examples.append((emp_id, function, noisy_by_id.get(emp_id, {}), predicted_manager, true_manager, prediction.get("reason", "")))
+        elif not predicted_manager and true_manager:
             fn += 1
-            by_arch[arch]["fn"] += 1
+            by_arch[archetype]["fn"] += 1
+            by_function[function]["fn"] += 1
 
     if fp_examples:
-        print(f"\n--- [{mode_name}] Sample FPs in {sorted(inspect_fp_functions)} ---")
-        for emp_id, fn_cat, r, pm, tm, reason in fp_examples:
-            print(
-                f"{emp_id} ({fn_cat}) | title={r['raw_title']!r} | dept={r['department']!r} "
-                f"| pred={pm} | true={tm} | {reason}"
-            )
+        print(f"\n--- [{mode_name}] Sample false positives in {sorted(inspect_fp_functions)} ---")
+        for emp_id, function, row, predicted, actual, reason in fp_examples:
+            print(f"{emp_id} ({function}) | title={row.get('raw_title', '')!r} | dept={row.get('department', '')!r} | pred={predicted} | true={actual} | {reason}")
 
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    ambig_rate = (abstained_ambig / total_ambig * 100) if total_ambig else 0.0
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    ambiguous_rate = abstained_ambig / total_ambig * 100 if total_ambig else 0.0
+    total_people = len(truth)
+    coverage = (tp + fp) / total_people if total_people else 0.0
+
+    def metrics_by_group(groups: dict[str, dict[str, int]]) -> dict:
+        return {
+            key: {
+                "precision": round(v["tp"] / (v["tp"] + v["fp"]), 3) if v["tp"] + v["fp"] else 0.0,
+                "recall": round(v["tp"] / (v["tp"] + v["fn"]), 3) if v["tp"] + v["fn"] else 0.0,
+                "tp": v["tp"], "fp": v["fp"], "fn": v["fn"],
+            }
+            for key, v in sorted(groups.items())
+        }
 
     summary = {
         "mode": mode_name,
         "label": MODES[mode_name]["label"],
+        "employees": total_people,
         "edges": tp + fp,
-        "tp": tp,
-        "fp": fp,
-        "fn": fn,
+        "coverage": round(coverage, 4),
+        "tp": tp, "fp": fp, "fn": fn,
         "precision": round(precision, 4),
         "recall": round(recall, 4),
-        "ambig_abstain_pct": round(ambig_rate, 1),
-        "by_archetype": {
-            a: {
-                "precision": round(m["tp"] / (m["tp"] + m["fp"]), 3) if (m["tp"] + m["fp"]) else 0.0,
-                "recall": round(m["tp"] / (m["tp"] + m["fn"]), 3) if (m["tp"] + m["fn"]) else 0.0,
-                "tp": m["tp"],
-                "fp": m["fp"],
-                "fn": m["fn"],
-            }
-            for a, m in sorted(by_arch.items())
-        },
+        "f1": round(f1, 4),
+        "ambig_abstain_pct": round(ambiguous_rate, 1),
+        "by_archetype": metrics_by_group(by_arch),
+        "by_function": metrics_by_group(by_function),
     }
     return summary, preds_by_id
 
 
 def main(data_dir: str = "data") -> None:
     base = Path(data_dir)
-    companies = {
-        c["company_id"]: c
-        for c in json.loads((base / "companies.json").read_text(encoding="utf-8"))
-    }
-    with (base / "employees_noisy.csv").open(encoding="utf-8") as f:
-        noisy = list(csv.DictReader(f))
-    with (base / "ground_truth.csv").open(encoding="utf-8") as f:
-        truth = {r["employee_id"]: r for r in csv.DictReader(f)}
+    companies = {c["company_id"]: c for c in json.loads((base / "companies.json").read_text(encoding="utf-8"))}
+    with (base / "employees_noisy.csv").open(encoding="utf-8", newline="") as file:
+        noisy = list(csv.DictReader(file))
+    with (base / "ground_truth.csv").open(encoding="utf-8", newline="") as file:
+        truth = {row["employee_id"]: row for row in csv.DictReader(file)}
 
-    by_company = defaultdict(list)
-    for r in noisy:
-        by_company[r["company_id"]].append(r)
+    by_company: dict[str, list[dict]] = defaultdict(list)
+    for row in noisy:
+        by_company[row["company_id"]].append(row)
+
+    all_predictions: dict[str, dict[str, dict]] = {}
+    summaries = {}
+    for mode_name in MODES:
+        summary, predictions = evaluate_mode(mode_name, by_company, truth, companies)
+        summaries[mode_name] = summary
+        all_predictions[mode_name] = predictions
+        print(
+            f"\nMode [{mode_name}] {summary['label']}: "
+            f"Precision={summary['precision']:.3f} | Recall={summary['recall']:.3f} | "
+            f"F1={summary['f1']:.3f} | Coverage={summary['coverage']:.1%} | "
+            f"TP={summary['tp']} FP={summary['fp']} FN={summary['fn']}"
+        )
 
     export_records = []
-    mode_summaries = {}
-    all_mode_preds: dict[str, dict[str, dict]] = {}
-
-    for mode_name in ("strict", "best_effort"):
-        summary, preds_by_id = evaluate_mode(
-            mode_name,
-            by_company,
-            truth,
-            companies,
-            inspect_fp_functions={"Data & AI", "Engineering"},
-        )
-        mode_summaries[mode_name] = summary
-        all_mode_preds[mode_name] = preds_by_id
-        print(
-            f"\nMode [{mode_name}] ({summary['label']}): "
-            f"Prec={summary['precision']:.3f} | Rec={summary['recall']:.3f} | "
-            f"TP={summary['tp']} FP={summary['fp']} FN={summary['fn']} | "
-            f"AmbigAbstain={summary['ambig_abstain_pct']}%"
-        )
-        for arch, m in summary["by_archetype"].items():
-            print(
-                f"  {arch:<11} -> Prec={m['precision']:.3f} | Rec={m['recall']:.3f} "
-                f"(TP={m['tp']}, FP={m['fp']}, FN={m['fn']})"
-            )
-
-    for r in noisy:
-        emp_id = r["employee_id"]
-        fn_parsed, sen_parsed, _, has_ambig, _ = parse_title_and_seniority(r["raw_title"], r["department"])
+    for row in noisy:
+        emp_id = row["employee_id"]
+        function, seniority, _, ambiguous, tracks = parse_title_and_seniority(row.get("raw_title", ""), row.get("department", ""))
+        try:
+            tenure = max(0, int(str(row.get("tenure_months", "0") or 0).strip()))
+        except (TypeError, ValueError):
+            tenure = 0
         export_records.append({
             "employee_id": emp_id,
-            "company_id": r["company_id"],
-            "full_name": r["full_name"],
-            "raw_title": r["raw_title"],
-            "department": r["department"],
-            "location": r["location"],
-            "tenure_months": int(str(r.get("tenure_months", "0")).strip() or 0),
-            "inferred_function": fn_parsed,
-            "inferred_seniority": sen_parsed,
-            "flagged_ambiguous_title": has_ambig,
-            "modes": {
-                m_name: all_mode_preds[m_name][emp_id]
-                for m_name in ("strict", "best_effort")
-            },
+            "company_id": row["company_id"],
+            "full_name": row.get("full_name", ""),
+            "raw_title": row.get("raw_title", ""),
+            "department": row.get("department", ""),
+            "location": row.get("location", ""),
+            "tenure_months": tenure,
+            "inferred_function": function,
+            "inferred_seniority": seniority,
+            "inferred_tracks": sorted(tracks),
+            "flagged_ambiguous_title": ambiguous,
+            "modes": {mode: all_predictions[mode][emp_id] for mode in MODES},
         })
 
     payload = {
-        "modes_summary": mode_summaries,
+        "modes_summary": summaries,
         "employees": export_records,
+        "inference_metadata": {
+            "engine_version": "2.0-rule-based",
+            "confidence_semantics": "Evidence-strength index; not a calibrated probability.",
+            "features": ["function_match", "management_level_gap", "managerial_authority", "specialization_track", "location_weak_signal", "title_ambiguity"],
+        },
     }
-    out_path = base / "inferred_org.json"
-    out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"\nExported '{out_path}' with both 'strict' and 'best_effort' modes.")
+    output_path = base / "inferred_org.json"
+    output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"\nExported '{output_path}' with strict and best_effort predictions.")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description="Infer organizational reporting lines.")
+    parser.add_argument("--data-dir", default="data", help="Directory containing companies.json, employees_noisy.csv and ground_truth.csv")
+    args = parser.parse_args()
+    main(args.data_dir)
