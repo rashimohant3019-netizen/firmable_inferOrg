@@ -129,6 +129,10 @@ def corrupt_title(title: str, rng: random.Random) -> str:
         out = out.upper() if rng.random() < 0.5 else out.lower()
     if rng.random() < 0.12:
         out = f"  {out}  "
+    if rng.random() < 0.06:
+        out = out.replace(" of ", " ").replace(" - ", " | ")
+    if rng.random() < 0.035:
+        out = out.replace("Manager", "Mgr").replace("Director", "Dir")
     return out.strip()
 
 
@@ -362,15 +366,25 @@ def main(num_companies: int = 500, out_dir: str = "data") -> None:
                 else corrupt_title(n["true_title"], rng)
             )
             dept = "" if rng.random() < 0.20 else n["true_function"]
+            # A small, labeled-by-ground-truth share of directory records has
+            # stale/misclassified departments, missing locations or tenure.
+            if dept and rng.random() < 0.035:
+                dept = rng.choice([fn[0] for fn in FUNCTIONS if fn[0] != n["true_function"]])
+            location = "" if rng.random() < 0.07 else n["location"]
+            tenure = "" if rng.random() < 0.06 else n["tenure_months"]
             noisy_rows.append({
                 "employee_id": n["employee_id"],
                 "company_id": n["company_id"],
                 "full_name": n["full_name"],
                 "raw_title": raw_title,
                 "department": dept,
-                "location": n["location"],
-                "tenure_months": n["tenure_months"],
+                "location": location,
+                "tenure_months": tenure,
             })
+
+    assert len(companies) >= 500, "The take-home dataset must contain at least 500 companies."
+    assert all(int(c["employee_count"]) >= 100 for c in companies), "Every company must have at least 100 employees."
+    assert len({r["employee_id"] for r in noisy_rows}) == len(noisy_rows), "Employee IDs must be unique."
 
     with (out_path / "companies.json").open("w", encoding="utf-8") as f:
         json.dump(companies, f, indent=2)

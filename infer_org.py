@@ -110,20 +110,26 @@ def parse_title_and_seniority(raw_title: str, department: str) -> tuple[str, int
     department_function = normalize_department(department)
     title_function = infer_function_from_title(text)
     function = department_function or title_function
+    department_title_conflict = bool(department_function and title_function != "Unknown" and department_function != title_function)
+    if department_title_conflict:
+        # Conflicting function signals are unsafe for manager matching.
+        function = "Unknown"
 
-    seniority = 1
-    role_type = "individual_contributor"
+    seniority = 0  # 0 = unknown; never silently classify an unrecognized title as IC
+    role_type = "unknown"
     for rank, role, patterns in TITLE_RULES:
         if any(re.search(pattern, text) for pattern in patterns):
             seniority, role_type = rank, role
             break
+    if seniority == 0 and re.search(r"\b(senior|sr\.?|staff|principal|specialist|analyst|engineer|associate|coordinator|representative|executive)\b", text):
+        seniority, role_type = 1, "individual_contributor"
 
     if seniority == 5:
         function = "Executive"
 
     ambiguous = bool(re.search(r"\b(generalist|special projects|advisory|chief of staff)\b", text))
     tracks = extract_tracks(text)
-    return function or "Unknown", seniority, text, ambiguous, tracks
+    return function or "Unknown", seniority, text, ambiguous or department_title_conflict, tracks
 
 
 def _enrich(rows: list[dict]) -> list[dict]:
@@ -145,6 +151,7 @@ def _enrich(rows: list[dict]) -> list[dict]:
             "has_ambig_title": ambiguous,
             "tracks": tracks,
             "is_managerial": seniority >= 2,
+            "seniority_known": seniority > 0,
         })
     return enriched
 
@@ -212,22 +219,12 @@ def score_candidate(emp: dict, cand: dict, tie_bonus_scale: float = 0.0, track_b
         score -= 0.07
         reasons.append("different_specialization_track")
 
-    if emp.get("location") and cand.get("location"):
-        if _clean(emp["location"]) == _clean(cand["location"]):
-            score += 0.025
-            reasons.append("same_location_weak_signal")
-
     if cand.get("has_ambig_title"):
         score -= 0.12
         reasons.append("candidate_title_ambiguous")
     if emp.get("has_ambig_title"):
         score -= 0.12
         reasons.append("employee_title_ambiguous")
-
-    # Tenure is only a tiny tie-break signal; it cannot outweigh role/function.
-    if tie_bonus_scale and cand.get("tenure_months", 0) >= 24:
-        score += 0.005 * tie_bonus_scale
-        reasons.append("tenure_tiebreak_only")
 
     return round(max(0.0, min(1.0, score)), 4), "+".join(reasons)
 
@@ -303,6 +300,9 @@ def infer_company_mode(rows: list[dict], mode_name: str) -> list[dict]:
                 senior_executives.append(candidate)
 
     for emp in enriched:
+        if emp["seniority"] == 0:
+            results.append(_make_result(emp, reason="unknown_seniority_title"))
+            continue
         if emp["seniority"] == 5:
             results.append(_make_result(emp, confidence=1.0, status="root", reason="top_level_executive"))
             continue
@@ -319,8 +319,9 @@ def infer_company_mode(rows: list[dict], mode_name: str) -> list[dict]:
             nearest_level = min(candidate["seniority"] for candidate in same_function_candidates)
             candidate_pool = [c for c in same_function_candidates if c["seniority"] == nearest_level]
         else:
-            # Executive leaders are the only cross-functional fallback.
-            candidate_pool = list(senior_executives)
+            # Cross-functional reporting is inherently weak evidence. Restrict
+            # fallback to the CEO/root only; do not guess another function's VP.
+            candidate_pool = [c for c in senior_executives if c["seniority"] == 5]
         seen_candidate_ids: set[str] = set()
         for candidate in candidate_pool:
             if candidate["employee_id"] in seen_candidate_ids:
@@ -487,7 +488,9 @@ def main(data_dir: str = "data") -> None:
             f"TP={summary['tp']} FP={summary['fp']} FN={summary['fn']}"
         )
 
-    export_records = []
+    # Export one company per file. The web app can then load only the selected
+    # company's employees instead of parsing a huge monolithic JSON at startup.
+    employees_by_company: dict[str, list[dict]] = defaultdict(list)
     for row in noisy:
         emp_id = row["employee_id"]
         function, seniority, _, ambiguous, tracks = parse_title_and_seniority(row.get("raw_title", ""), row.get("department", ""))
@@ -495,7 +498,7 @@ def main(data_dir: str = "data") -> None:
             tenure = max(0, int(str(row.get("tenure_months", "0") or 0).strip()))
         except (TypeError, ValueError):
             tenure = 0
-        export_records.append({
+        employees_by_company[row["company_id"]].append({
             "employee_id": emp_id,
             "company_id": row["company_id"],
             "full_name": row.get("full_name", ""),
@@ -510,21 +513,30 @@ def main(data_dir: str = "data") -> None:
             "modes": {mode: all_predictions[mode][emp_id] for mode in MODES},
         })
 
-    payload = {
+    shard_dir = base / "inferred_org_by_company"
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    company_files = {}
+    for company_id, records in employees_by_company.items():
+        filename = f"{company_id}.json"
+        (shard_dir / filename).write_text(json.dumps(records, separators=(",", ":")), encoding="utf-8")
+        company_files[company_id] = f"inferred_org_by_company/{filename}"
+
+    index_payload = {
         "modes_summary": summaries,
-        "employees": export_records,
+        "company_files": company_files,
+        "employee_count": len(noisy),
         "inference_metadata": {
-            "engine_version": "2.0-rule-based",
+            "engine_version": "2.2-conservative-sharded",
             "confidence_semantics": "Evidence-strength index; not a calibrated probability.",
-            "features": ["function_match", "management_level_gap", "managerial_authority", "specialization_track", "location_weak_signal", "title_ambiguity"],
+            "features": ["function_match", "management_level_gap", "managerial_authority", "specialization_track", "title_ambiguity", "unknown_seniority_abstention", "conservative_cross_function_fallback"],
         },
     }
-    output_path = base / "inferred_org.json"
-    output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"\nExported '{output_path}' with strict and best_effort predictions.")
+    index_path = base / "inferred_org_index.json"
+    index_path.write_text(json.dumps(index_payload, separators=(",", ":")), encoding="utf-8")
+    print(f"\nExported {len(company_files)} company shards to '{shard_dir}' and index '{index_path}'.")
 
 
-if __name__ == "__main__":   
+if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Infer organizational reporting lines.")
     parser.add_argument("--data-dir", default="data", help="Directory containing companies.json, employees_noisy.csv and ground_truth.csv")
