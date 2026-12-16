@@ -28,58 +28,37 @@ FUNCTION_ALIASES: dict[str, tuple[str, ...]] = {
     "Executive": ("executive", "chief executive", "ceo"),
 }
 
-# Exact sub-team identities, not broad buckets. Collapsing Enterprise and
-# Mid-Market into one generic "sales" track (for example) creates false ties.
-# Patterns intentionally avoid generic function words such as "product" so a
-# base title like "Product Manager" does not imply a specific sub-team.
 TRACK_PATTERNS: dict[str, tuple[str, ...]] = {
-    "platform": (r"\bplatform\b",),
-    "core_systems": (r"\bcore systems\b",),
-    "core_product": (r"\bcore product\b",),
-    "growth_onboarding": (r"\bgrowth\s*&?\s*onboarding\b", r"\bonboarding\b"),
-    "integrations": (r"\bintegrations\b",),
-    "analytics_bi": (r"\banalytics\s*&\s*bi\b", r"\banalytics\b", r"\bbi\b"),
+    # Keep sibling teams distinct. Broad buckets such as "sales_segment" or
+    # "product_track" collapse useful evidence and create avoidable ties.
+    "engineering_platform": (r"\bplatform\b",),
+    "engineering_product": (r"\bproduct\b",),
+    "engineering_core_systems": (r"\bcore systems\b",),
+    "data_platform": (r"\bdata platform\b",),
+    "analytics_bi": (r"\banalytics\b", r"\banalytics\s*&\s*bi\b", r"\bbi\b"),
     "applied_ai": (r"\bapplied ai\b",),
     "cloud_security": (r"\bcloud security\b",),
-    "secops_iam": (r"\bsecops\b", r"\bsec ops\b", r"\biam\b"),
+    "secops_iam": (r"\bsecops\b", r"\biam\b"),
     "appsec": (r"\bappsec\b",),
-    "enterprise_sales": (r"\benterprise\b",),
-    "mid_market_sales": (r"\bmid[- ]market\b",),
-    "apac_sales": (r"\bapac\b",),
-    "emea_sales": (r"\bemea\b",),
+    "sales_enterprise": (r"\benterprise\b",),
+    "sales_mid_market": (r"\bmid[- ]market\b",),
+    "sales_apac_emea": (r"\bapac\b", r"\bemea\b"),
     "demand_gen": (r"\bdemand gen\b",),
     "product_marketing": (r"\bproduct marketing\b",),
     "brand_lifecycle": (r"\bbrand\b", r"\blifecycle\b"),
-    "revenue_ops": (r"\brevenue ops\b", r"\brevops\b"),
+    "core_product": (r"\bcore product\b",),
+    "growth_onboarding": (r"\bgrowth\s*&?\s*onboarding\b", r"\bonboarding\b"),
+    "integrations": (r"\bintegrations\b",),
+    "revenue_ops": (r"\brevenue ops\b",),
     "strategic_finance": (r"\bstrategic finance\b",),
     "business_ops": (r"\bbusiness ops\b",),
 }
-
-# Recognized individual-contributor title forms and common directory abbreviations.
-# Unknown titles remain unknown; this is a whitelist of known role families.
-IC_TITLE_PATTERNS: tuple[str, ...] = (
-    r"\bsoftware engineer\b", r"\bswe\b", r"\bsde\b",
-    r"\bdata engineer\b", r"\bde\b",
-    r"\bsecurity engineer\b", r"\bsec eng\b",
-    r"\baccount executive\b", r"\bae\b",
-    r"\bproduct analyst\b", r"\bprod analyst\b",
-    r"\bgrowth marketer\b", r"\bmarketing specialist\b",
-    r"\boperations analyst\b", r"\bops analyst\b",
-    r"\bfinance analyst\b", r"\bsecurity analyst\b",
-    r"\bproduct designer\b", r"\bux designer\b",
-)
-
 
 # Management authority is deliberately separate from technical seniority.
 # A Principal/Staff Engineer can be highly senior without being a manager.
 TITLE_RULES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (5, "executive", (r"\bchief executive officer\b", r"\bceo\b", r"\bpresident\b")),
-    (4, "executive_leader", (r"\bsvp\b", r"\bsenior vice president\b", r"\bvice president\b", r"\bvp\b", r"\bhead\b", r"\bchief technology officer\b", r"\bchief data officer\b",
-        r"\bchief product officer\b", r"\bchief marketing officer\b",
-        r"\bchief revenue officer\b", r"\bchief information officer\b",
-        r"\bchief people officer\b", r"\bcto\b", r"\bcfo\b",
-        r"\bciso\b", r"\bcoo\b", r"\bcdo\b", r"\bcpo\b",
-        r"\bcmo\b", r"\bcro\b", r"\bcio\b", r"\bchro\b")),
+    (4, "executive_leader", (r"\bsvp\b", r"\bsenior vice president\b", r"\bvice president\b", r"\bvp\b", r"\bhead\b", r"\bchief technology officer\b", r"\bcto\b", r"\bcfo\b", r"\bciso\b", r"\bcoo\b")),
     (3, "director", (r"\bsenior director\b", r"\bdirector\b", r"\bdir\b", r"\bchief of staff\b")),
     (2, "manager", (r"\bsenior manager\b", r"\bmanager\b", r"\bmgr\b", r"\bteam lead\b", r"\btech lead\b", r"\blead\b")),
 )
@@ -87,8 +66,8 @@ TITLE_RULES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
 MODES = {
     "strict": {
         "label": "High-Precision (Strict Abstention)",
-        "min_score": 0.70,
-        "min_margin": 0.075,
+        "min_score": 0.65,
+        "min_margin": 0.05,
         "abstain_on_ambig_title": True,
     },
     "best_effort": {
@@ -136,9 +115,25 @@ def infer_function_from_title(title: str) -> str:
     return "Unknown"
 
 
-def extract_tracks(text: str) -> set[str]:
+def extract_tracks(text: str, function: str = "Unknown") -> set[str]:
     normalized = _clean(text)
-    return {key for key, patterns in TRACK_PATTERNS.items() if any(re.search(p, normalized) for p in patterns)}
+    # Restrict ambiguous words to the employee's inferred function. For
+    # example, "Product" is a valid Engineering sub-team but also a separate
+    # company function; the function context disambiguates it.
+    function_tracks = {
+        "Engineering": {"engineering_platform", "engineering_product", "engineering_core_systems"},
+        "Data & AI": {"data_platform", "analytics_bi", "applied_ai"},
+        "Security": {"cloud_security", "secops_iam", "appsec"},
+        "Sales & RevOps": {"sales_enterprise", "sales_mid_market", "sales_apac_emea"},
+        "Marketing": {"demand_gen", "product_marketing", "brand_lifecycle"},
+        "Product": {"core_product", "growth_onboarding", "integrations"},
+        "Finance & Ops": {"revenue_ops", "strategic_finance", "business_ops"},
+    }
+    allowed = function_tracks.get(function, set(TRACK_PATTERNS))
+    return {
+        key for key, patterns in TRACK_PATTERNS.items()
+        if key in allowed and any(re.search(pattern, normalized) for pattern in patterns)
+    }
 
 
 @lru_cache(maxsize=8192)
@@ -147,26 +142,20 @@ def parse_title_and_seniority(raw_title: str, department: str) -> tuple[str, int
     department_function = normalize_department(department)
     title_function = infer_function_from_title(text)
     function = department_function or title_function
-    department_title_conflict = bool(department_function and title_function != "Unknown" and department_function != title_function)
-    if department_title_conflict:
-        # Conflicting function signals are unsafe for manager matching.
-        function = "Unknown"
 
-    seniority = 0  # 0 = unknown; never silently classify an unrecognized title as IC
-    role_type = "unknown"
+    seniority = 1
+    role_type = "individual_contributor"
     for rank, role, patterns in TITLE_RULES:
         if any(re.search(pattern, text) for pattern in patterns):
             seniority, role_type = rank, role
             break
-    if seniority == 0 and any(re.search(pattern, text) for pattern in IC_TITLE_PATTERNS):
-        seniority, role_type = 1, "individual_contributor"
 
     if seniority == 5:
         function = "Executive"
 
     ambiguous = bool(re.search(r"\b(generalist|special projects|advisory|chief of staff)\b", text))
-    tracks = extract_tracks(text)
-    return function or "Unknown", seniority, text, ambiguous or department_title_conflict, tracks
+    tracks = extract_tracks(text, function)
+    return function or "Unknown", seniority, text, ambiguous, tracks
 
 
 def _enrich(rows: list[dict]) -> list[dict]:
@@ -188,8 +177,6 @@ def _enrich(rows: list[dict]) -> list[dict]:
             "has_ambig_title": ambiguous,
             "tracks": tracks,
             "is_managerial": seniority >= 2,
-            "role_type": "managerial" if seniority >= 2 else ("individual_contributor" if seniority == 1 else "unknown"),
-            "seniority_known": seniority > 0,
         })
     return enriched
 
@@ -257,12 +244,22 @@ def score_candidate(emp: dict, cand: dict, tie_bonus_scale: float = 0.0, track_b
         score -= 0.07
         reasons.append("different_specialization_track")
 
+    if emp.get("location") and cand.get("location"):
+        if _clean(emp["location"]) == _clean(cand["location"]):
+            score += 0.025
+            reasons.append("same_location_weak_signal")
+
     if cand.get("has_ambig_title"):
         score -= 0.12
         reasons.append("candidate_title_ambiguous")
     if emp.get("has_ambig_title"):
         score -= 0.12
         reasons.append("employee_title_ambiguous")
+
+    # Tenure is only a tiny tie-break signal; it cannot outweigh role/function.
+    if tie_bonus_scale and cand.get("tenure_months", 0) >= 24:
+        score += 0.005 * tie_bonus_scale
+        reasons.append("tenure_tiebreak_only")
 
     return round(max(0.0, min(1.0, score)), 4), "+".join(reasons)
 
@@ -338,9 +335,6 @@ def infer_company_mode(rows: list[dict], mode_name: str) -> list[dict]:
                 senior_executives.append(candidate)
 
     for emp in enriched:
-        if emp["seniority"] == 0:
-            results.append(_make_result(emp, reason="unknown_seniority_title"))
-            continue
         if emp["seniority"] == 5:
             results.append(_make_result(emp, confidence=1.0, status="root", reason="top_level_executive"))
             continue
@@ -357,9 +351,8 @@ def infer_company_mode(rows: list[dict], mode_name: str) -> list[dict]:
             nearest_level = min(candidate["seniority"] for candidate in same_function_candidates)
             candidate_pool = [c for c in same_function_candidates if c["seniority"] == nearest_level]
         else:
-            # Cross-functional reporting is inherently weak evidence. Restrict
-            # fallback to the CEO/root only; do not guess another function's VP.
-            candidate_pool = [c for c in senior_executives if c["seniority"] == 5]
+            # Executive leaders are the only cross-functional fallback.
+            candidate_pool = list(senior_executives)
         seen_candidate_ids: set[str] = set()
         for candidate in candidate_pool:
             if candidate["employee_id"] in seen_candidate_ids:
@@ -564,9 +557,9 @@ def main(data_dir: str = "data") -> None:
         "company_files": company_files,
         "employee_count": len(noisy),
         "inference_metadata": {
-            "engine_version": "2.3-track-aware-sharded",
+            "engine_version": "2.2-specialization-disambiguation",
             "confidence_semantics": "Evidence-strength index; not a calibrated probability.",
-            "features": ["function_match", "management_level_gap", "managerial_authority", "exact_specialization_track", "title_ambiguity", "expanded_ic_title_aliases", "expanded_c_suite_title_aliases", "unknown_seniority_abstention", "conservative_cross_function_fallback"],
+            "features": ["function_match", "management_level_gap", "managerial_authority", "function_specific_subteam_match", "conflicting_subteam_penalty", "location_weak_signal", "title_ambiguity"],
         },
     }
     index_path = base / "inferred_org_index.json"

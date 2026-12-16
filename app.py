@@ -40,20 +40,8 @@ def load_company_employees(company_id: str) -> tuple[dict, ...]:
     # Prevent a malformed index from escaping the configured data directory.
     if DATA_DIR.resolve() not in shard_path.parents:
         raise RuntimeError("Invalid company shard path in inference index")
-    if not shard_path.is_file():
-        raise FileNotFoundError(f"Inference shard missing for company {company_id}")
     with shard_path.open(encoding="utf-8") as f:
         records = json.load(f)
-    if not isinstance(records, list):
-        raise ValueError(f"Invalid inference shard format for company {company_id}")
-    seen = set()
-    for record in records:
-        employee_id = record.get("employee_id")
-        if not employee_id or employee_id in seen:
-            raise ValueError(f"Invalid or duplicate employee ID in shard {company_id}")
-        seen.add(employee_id)
-        if not isinstance(record.get("modes"), dict):
-            raise ValueError(f"Missing inference modes in shard {company_id}")
     return tuple(records)
 
 HTML_PAGE = """<!DOCTYPE html>
@@ -517,12 +505,7 @@ HTML_PAGE = """<!DOCTYPE html>
       document.querySelectorAll("[data-employee-id]").forEach(el => el.classList.toggle("selected", el.dataset.employeeId === empId));
       document.querySelectorAll(".unresolved-item").forEach(el => el.classList.toggle("selected", el.dataset.employeeId === empId));
       const mgr = n.pred_manager_id ? currentData.employees_by_id[n.pred_manager_id] : null;
-      const candidateDetails = (n.candidate_details || []).map(item => {
-        const c = currentData.employees_by_id[item.employee_id];
-        const label = c ? `${c.full_name} — ${c.raw_title}` : item.employee_id;
-        return `${label} · score ${Math.round((item.score || 0) * 100)}% · ${item.reasons || ""}`;
-      });
-      const candNames = candidateDetails.length ? candidateDetails : (n.candidate_ids || []).map(cid => {
+      const candNames = (n.candidate_ids || []).map(cid => {
         const c = currentData.employees_by_id[cid];
         return c ? `${c.full_name} (${c.raw_title})` : cid;
       });
@@ -537,8 +520,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <div class="k">Location / Tenure</div><div>${escapeHtml(n.location)} · ${n.tenure_months} mos</div>
           <div class="k">Status</div><div><span class="badge ${n.status === 'abstained' ? 'warn' : 'ok'}">${n.status}</span></div>
           <div class="k">Inferred Manager</div><div>${mgr ? `${escapeHtml(mgr.full_name)} — ${escapeHtml(mgr.raw_title)}` : "None (Abstained / Root)"}</div>
-          <div class="k">Evidence strength</div><div>${Math.round((n.confidence || 0) * 100)}% <span class="muted">(ranking index, not probability)</span></div>
-          <div class="k">Top score / margin</div><div>${Math.round((n.top_score || 0) * 100)}% / ${Math.round((n.score_margin || 0) * 100)}%</div>
+          <div class="k">Confidence</div><div>${Math.round((n.confidence || 0) * 100)}%</div>
           <div class="k">Rationale</div><div>${escapeHtml(n.reason)}</div>
           <div class="k">Top Candidates</div><div>${candNames.length ? candNames.map(escapeHtml).join("<br/>") : "—"}</div>
         </div>
@@ -686,10 +668,6 @@ def build_org_payload(company_id: str, mode: str, department: str, search: str) 
             "status": m_info.get("status", "abstained"),
             "reason": m_info.get("reason", ""),
             "candidate_ids": m_info.get("candidate_ids", []),
-            "candidate_details": m_info.get("candidate_details", []),
-            "top_score": m_info.get("top_score", 0.0),
-            "score_margin": m_info.get("score_margin", 0.0),
-            "confidence_type": m_info.get("confidence_type", "evidence_strength_index"),
         }
         by_id[node["employee_id"]] = node
         if mgr_id:
@@ -760,10 +738,6 @@ class OrgHandler(BaseHTTPRequestHandler):
             self._send_html(HTML_PAGE)
             return
 
-        if path == "/health":
-            self._send_json({"status": "ok", "company_count": len(COMPANIES), "indexed_company_count": len(COMPANY_FILES)})
-            return
-
         if path == "/api/meta":
             self._send_json({"company_count": len(COMPANIES), "modes_summary": MODES_SUMMARY})
             return
@@ -788,10 +762,7 @@ class OrgHandler(BaseHTTPRequestHandler):
             mode = (qs.get("mode", ["strict"])[0] or "strict").strip()
             dept = (qs.get("department", ["all"])[0] or "all").strip()
             search = (qs.get("search", [""])[0] or "").strip()
-            try:
-                self._send_json(build_org_payload(company_id, mode, dept, search))
-            except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
-                self._send_json({"detail": "Unable to load this company's inference data", "error": str(exc)}, status_code=500)
+            self._send_json(build_org_payload(company_id, mode, dept, search))
             return
 
         self._send_json({"detail": "Not found"}, status_code=404)

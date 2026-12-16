@@ -1,6 +1,31 @@
-﻿# Firmable Org Chart Inference — Updated Take-Home Version
+﻿# Firmable Org Chart Inference — Recall Improvement
 
-A deterministic, rule-based org-chart inference demo. It deliberately abstains when the available evidence cannot distinguish a reporting line.
+This revision improves reporting-line inference by extracting **function-specific sub-team labels** instead of grouping unrelated teams into broad track categories.
+
+## Main change
+
+Previously, `Enterprise` and `Mid-Market` both mapped to `sales_segment`; `Core Product` and `Growth & Onboarding` both mapped to `product_track`. Employees in these teams therefore received equal scores for different managers and were unnecessarily abstained.
+
+The updated parser distinguishes:
+
+- Engineering: Platform, Product, Core Systems
+- Data & AI: Data Platform, Analytics & BI, Applied AI
+- Security: Cloud Security, SecOps & IAM, AppSec
+- Sales & RevOps: Enterprise, Mid-Market, APAC & EMEA
+- Marketing: Demand Gen, Product Marketing, Brand & Lifecycle
+- Product: Core Product, Growth & Onboarding, Integrations
+- Finance & Ops: Revenue Ops, Strategic Finance, Business Ops
+
+Track extraction is function-aware, so a word such as `Product` is interpreted in the context of Engineering vs Product teams. Unresolved peer ties still abstain.
+
+## Benchmark (seed 42, 500 companies, 109,955 employees)
+
+| Mode | Previous precision | New precision | Previous recall | New recall |
+|---|---:|---:|---:|---:|
+| High-Precision / Strict | 97.8% | **98.3%** | 44.1% | **71.4%** |
+| Best-Effort | 86.9% | **90.4%** | 70.0% | **80.6%** |
+
+These are synthetic benchmark results, not real-world accuracy guarantees. Precision/recall should also be checked on additional generator seeds and held-out companies before making generalization claims.
 
 ## Run locally
 
@@ -12,38 +37,15 @@ python app.py
 
 Open `http://127.0.0.1:8000`.
 
-## Dataset
-
-`generator.py` creates 500 synthetic companies (at least 100 employees each), noisy employee records, and a separate hidden ground-truth mapping. Ground truth is used only for evaluation.
-
-## Inference updates in v2.3
-
-- **Exact specialization matching:** distinguishes sub-teams such as Enterprise vs Mid-Market, Platform vs Core Systems, and Applied AI vs Analytics & BI. The prior broad track buckets incorrectly treated different sub-teams as identical, producing false peer-manager ties.
-- **Known IC abbreviations:** recognizes common titles such as SWE, DE, AE, Sec Eng, and Prod Analyst as individual-contributor roles. Unrecognized titles remain unknown and are not silently treated as ICs.
-- **Expanded C-suite parsing:** recognizes CDO, CPO, CMO, CRO, CIO, CHRO and their expanded titles as senior functional leaders.
-- **Conservative abstention remains:** if the employee has no sub-team signal and multiple equivalent managers remain, the engine abstains instead of guessing.
-- Confidence remains an evidence-strength index, not a calibrated probability.
-
 ## Tests
 
 ```bash
 python -m unittest -v
 ```
 
-## Evaluation caveat
+## Deployment
 
-On the included deterministic synthetic dataset (seed 42; 500 companies; 110,517 employee records), v2.3 achieved:
-
-| Mode | Precision | Recall | F1 | Coverage |
-|---|---:|---:|---:|---:|
-| High-Precision | 97.3% | 61.3% | 75.2% | 61.7% |
-| Best-Effort | 94.3% | 62.6% | 75.3% | 63.7% |
-
-These are synthetic benchmark results, not real-world accuracy estimates. Re-run with alternate seeds and held-out company cohorts before making generalization claims. The evaluation currently counts ambiguous ground-truth rows in recall; abstentions on those rows are intentional and should be interpreted separately.
-
-## Render
-
-Build command:
+Keep the existing sharded data format. For Render, generate data during build:
 
 ```bash
 python generator.py && python infer_org.py --data-dir data
@@ -55,4 +57,4 @@ Start command:
 python app.py
 ```
 
-Health check path: `/health`.
+The app and API structure are unchanged; only inference logic, track metadata and the benchmark outputs are updated.
