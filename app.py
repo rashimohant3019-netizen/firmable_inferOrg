@@ -250,6 +250,46 @@ HTML_PAGE = """<!DOCTYPE html>
       gap: 8px;
     }
     .reason-text { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    :root { --bg:#f5f7fb; --surface:#fff; --surface-subtle:#f1f5f9; --border:#dce3ed; --text:#172033; --muted:#64748b; --accent:#2457d6; --accent-soft:#edf3ff; --ok-bg:#e9f9f1; --ok-text:#08744b; --warn-bg:#fff7e6; --warn-text:#9a5b00; --shadow:0 8px 24px rgba(15,23,42,.045); }
+    body { background:var(--bg); }
+    header { position:sticky; top:0; z-index:20; padding:16px clamp(16px,3vw,36px); box-shadow:0 2px 10px rgba(15,23,42,.035); }
+    .brand h1 {font-size:21px; letter-spacing:-.45px;} .brand p {font-size:12.5px;}
+    .controls {gap:8px;} #companySelect {min-width:280px;} #deptFilter {min-width:145px;} #searchInput {min-width:210px;}
+    select,input {min-height:38px; border-radius:10px;} button {transition:all .15s ease;}
+    .metrics-bar {padding:14px clamp(16px,3vw,36px); background:transparent; border:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
+    .metric-card {background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); min-width:0;}
+    .metric-label {font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.045em;}
+    .metric-value {font-size:22px; line-height:1.25; font-weight:750; margin-top:5px; letter-spacing:-.5px;}
+    .metric-note {font-size:11px; color:var(--muted); margin-top:3px;}
+    .workspace-banner {margin-top:2px; box-shadow:var(--shadow);}
+    .layout {grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr); gap:16px; padding-top:16px; align-items:start;}
+    .card {box-shadow:var(--shadow); border-radius:14px; padding:18px;}
+    .card h2 {font-size:15px; margin-bottom:14px;}
+    .node-row {padding:10px 12px; border-radius:10px; margin-top:7px; min-height:58px;}
+    .node-row.selected {border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 2px rgba(36,87,214,.08);}
+    .node-name {font-size:13px;} .node-title {margin-top:2px;}
+    .node-main {flex:1;} .badges {justify-content:flex-end;}
+    .children {margin-left:20px; padding-left:12px; border-left:1px solid #cbd5e1;}
+    .node-head {display:flex; align-items:center; gap:7px; min-width:0;}
+    .tree-toggle {border:1px solid var(--border); background:#fff; border-radius:6px; width:22px; height:22px; flex:0 0 22px; cursor:pointer; color:var(--muted); padding:0; line-height:1;}
+    .tree-toggle:hover {border-color:var(--accent); color:var(--accent);}
+    .inspector-box {position:sticky; top:94px; display:flex; flex-direction:column; gap:14px; min-width:0;}
+    .inspector-box .card {margin:0!important;}
+    .kv {grid-template-columns:110px minmax(0,1fr); font-size:12px; line-height:1.45;}
+    .unresolved-list {max-height:460px; gap:7px; padding-right:3px;}
+    .unresolved-toolbar {display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;}
+    .unresolved-toolbar input,.unresolved-toolbar select {min-width:0; flex:1; width:100%;}
+    .unresolved-item {border:1px solid var(--border); border-radius:10px; padding:10px 11px; cursor:pointer; background:#fff;}
+    .unresolved-item:hover,.unresolved-item.selected {border-color:var(--accent); background:var(--accent-soft);}
+    .reason-text {line-height:1.45; overflow-wrap:anywhere;}
+    .coverage-note {margin:0 24px 4px; padding:10px 13px; border:1px solid #f3d28b; border-radius:10px; background:#fff9eb; color:#80520b; font-size:12px;}
+    .empty-state {padding:22px 14px; text-align:center; color:var(--muted); font-size:12.5px; border:1px dashed var(--border); border-radius:10px;}
+    .section-subtitle {font-size:11px;color:var(--muted);font-weight:500;}
+    @media(max-width:1100px){.metrics-bar{grid-template-columns:repeat(3,minmax(0,1fr));}.layout{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr);}}
+    @media(max-width:820px){header{position:static}.layout{grid-template-columns:1fr}.inspector-box{position:static}.metrics-bar{grid-template-columns:repeat(2,minmax(0,1fr));}.controls{width:100%}.controls>*{flex:1 1 145px}#companySelect{min-width:100%}.workspace-banner{margin-left:12px;margin-right:12px}}
+    @media(max-width:480px){.metrics-bar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.metric-value{font-size:19px}.layout{padding:12px}.card{padding:13px}.node-row{align-items:flex-start;flex-direction:column}.badges{justify-content:flex-start}.children{margin-left:10px;padding-left:8px}.kv{grid-template-columns:1fr;gap:2px}.kv .k{font-weight:650;margin-top:6px}}
+
   </style>
 </head>
 <body>
@@ -281,7 +321,8 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </header>
 
-  <div class="metrics-bar" id="metricsBar">Loading dataset metrics...</div>
+  <div class="metrics-bar" id="metricsBar"><div class="metric-card">Loading dataset metrics...</div></div>
+  <div id="coverageNotice"></div>
 
   <div class="workspace-banner" id="workspaceBanner">
     <div class="banner-company">
@@ -315,6 +356,10 @@ HTML_PAGE = """<!DOCTYPE html>
           <span>Unresolved / Abstained (<span id="unresolvedCount">0</span>)</span>
           <span class="h2-meta" id="unresolvedCompanyTag"></span>
         </h2>
+        <div class="unresolved-toolbar">
+          <input id="unresolvedSearch" type="text" placeholder="Search unresolved employees..." aria-label="Search unresolved employees" />
+          <select id="reasonFilter" aria-label="Filter abstention reason"><option value="all">All reasons</option><option value="low_confidence">Low confidence</option><option value="peer_manager_tie">Peer manager tie</option><option value="no_candidate">No eligible candidate</option><option value="other">Other</option></select>
+        </div>
         <div id="unresolvedContainer" class="unresolved-list"></div>
       </div>
     </div>
@@ -362,7 +407,7 @@ HTML_PAGE = """<!DOCTYPE html>
       const filtered = allEmps.filter(n => {
         if (dept && dept !== "all" && (n.inferred_function || "").toLowerCase() !== dept) return false;
         if (search) {
-          const hay = `${n.full_name} ${n.raw_title} ${n.inferred_function}`.toLowerCase();
+          const hay = `${escapeHtml(n.full_name)} ${escapeHtml(n.raw_title)} ${escapeHtml(n.inferred_function)}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -416,41 +461,48 @@ HTML_PAGE = """<!DOCTYPE html>
       const companies = await res.json();
       const sel = document.getElementById("companySelect");
       sel.innerHTML = companies.map(c =>
-        `<option value="${c.company_id}">${c.company_id} — ${c.name} (${c.archetype}, ${c.employee_count})</option>`
+        `<option value="${escapeHtml(c.company_id)}">${escapeHtml(c.company_id)} — ${escapeHtml(c.name)} (${escapeHtml(c.archetype)}, ${Number(c.employee_count || 0)})</option>`
       ).join("");
       sel.addEventListener("change", loadOrg);
       document.getElementById("deptFilter").addEventListener("change", loadOrg);
       document.getElementById("searchInput").addEventListener("input", loadOrg);
+      document.getElementById("unresolvedSearch").addEventListener("input", renderUnresolved);
+      document.getElementById("reasonFilter").addEventListener("change", renderUnresolved);
       await loadOrg();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
     }
 
     function renderNode(node) {
       const tag = personaTag(node);
       const confPct = Math.round((node.confidence || 0) * 100);
       const badgeClass = node.status === "root" || confPct >= 80 ? "ok" : "badge";
-      const reportsHtml = (node.reports || []).map(renderNode).join("");
-
+      const reports = node.reports || [];
+      const collapsed = window.collapsedNodes?.has(node.employee_id);
+      const reportsHtml = (!collapsed ? reports.map(renderNode).join("") : "");
+      const selected = window.selectedEmployeeId === node.employee_id ? "selected" : "";
+      const id = escapeHtml(node.employee_id);
       return `
         <div>
-          <div class="node-row" onclick="inspectEmployee('${node.employee_id}')">
-            <div class="node-main">
-              <div class="node-name">${node.full_name}</div>
-              <div class="node-title">${node.raw_title}</div>
-            </div>
-            <div class="badges">
-              <span class="badge">${node.inferred_function}</span>
-              ${tag ? `<span class="badge">${tag}</span>` : ""}
-              <span class="badge ${badgeClass}">${node.status === "root" ? "CEO Root" : confPct + "% conf"}</span>
-            </div>
+          <div class="node-row ${selected}" data-employee-id="${id}" role="button" tabindex="0" aria-label="Inspect ${escapeHtml(node.full_name)}">
+            <div class="node-main"><div class="node-head">
+              ${reports.length ? `<button class="tree-toggle" data-toggle-id="${id}" aria-label="${collapsed ? "Expand" : "Collapse"} reports">${collapsed ? "+" : "−"}</button>` : "<span style='width:22px;flex:0 0 22px'></span>"}
+              <div><div class="node-name">${escapeHtml(node.full_name)}</div><div class="node-title">${escapeHtml(node.raw_title)}</div></div>
+            </div></div>
+            <div class="badges"><span class="badge">${escapeHtml(node.inferred_function)}</span>${tag ? `<span class="badge">${escapeHtml(tag)}</span>` : ""}<span class="badge ${badgeClass}">${node.status === "root" ? "CEO Root" : confPct + "% conf"}</span></div>
           </div>
           ${reportsHtml ? `<div class="children">${reportsHtml}</div>` : ""}
-        </div>
-      `;
+        </div>`;
     }
 
     function inspectEmployee(empId) {
       if (!currentData || !currentData.employees_by_id[empId]) return;
       const n = currentData.employees_by_id[empId];
+      window.selectedEmployeeId = empId;
+      document.querySelectorAll("[data-employee-id]").forEach(el => el.classList.toggle("selected", el.dataset.employeeId === empId));
+      document.querySelectorAll(".unresolved-item").forEach(el => el.classList.toggle("selected", el.dataset.employeeId === empId));
       const mgr = n.pred_manager_id ? currentData.employees_by_id[n.pred_manager_id] : null;
       const candNames = (n.candidate_ids || []).map(cid => {
         const c = currentData.employees_by_id[cid];
@@ -460,18 +512,47 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("inspectorCompanyTag").textContent = currentData.company.company_id;
       document.getElementById("inspectorBody").innerHTML = `
         <div class="kv">
-          <div class="k">Company</div><div><strong>${currentData.company.name}</strong> (${currentData.company.company_id})</div>
-          <div class="k">Name</div><div><strong>${n.full_name}</strong> (${n.employee_id})</div>
-          <div class="k">Raw Title</div><div>${n.raw_title}</div>
-          <div class="k">Function / Tier</div><div>${n.inferred_function} · Seniority ${n.inferred_seniority}</div>
-          <div class="k">Location / Tenure</div><div>${n.location} · ${n.tenure_months} mos</div>
+          <div class="k">Company</div><div><strong>${escapeHtml(currentData.company.name)}</strong> (${escapeHtml(currentData.company.company_id)})</div>
+          <div class="k">Name</div><div><strong>${escapeHtml(n.full_name)}</strong> (${escapeHtml(n.employee_id)})</div>
+          <div class="k">Raw Title</div><div>${escapeHtml(n.raw_title)}</div>
+          <div class="k">Function / Tier</div><div>${escapeHtml(n.inferred_function)} · Seniority ${n.inferred_seniority}</div>
+          <div class="k">Location / Tenure</div><div>${escapeHtml(n.location)} · ${n.tenure_months} mos</div>
           <div class="k">Status</div><div><span class="badge ${n.status === 'abstained' ? 'warn' : 'ok'}">${n.status}</span></div>
-          <div class="k">Inferred Manager</div><div>${mgr ? `${mgr.full_name} — ${mgr.raw_title}` : "None (Abstained / Root)"}</div>
+          <div class="k">Inferred Manager</div><div>${mgr ? `${escapeHtml(mgr.full_name)} — ${escapeHtml(mgr.raw_title)}` : "None (Abstained / Root)"}</div>
           <div class="k">Confidence</div><div>${Math.round((n.confidence || 0) * 100)}%</div>
-          <div class="k">Rationale</div><div>${n.reason}</div>
-          <div class="k">Top Candidates</div><div>${candNames.length ? candNames.join("<br/>") : "—"}</div>
+          <div class="k">Rationale</div><div>${escapeHtml(n.reason)}</div>
+          <div class="k">Top Candidates</div><div>${candNames.length ? candNames.map(escapeHtml).join("<br/>") : "—"}</div>
         </div>
       `;
+    }
+
+
+    function reasonGroup(reason) {
+      const r = String(reason || "").toLowerCase();
+      if (r.includes("low_confidence")) return "low_confidence";
+      if (r.includes("peer_manager_tie") || r.includes("tie")) return "peer_manager_tie";
+      if (r.includes("no_candidate") || r.includes("no_eligible") || r.includes("no_manager")) return "no_candidate";
+      return "other";
+    }
+
+    function renderUnresolved() {
+      if (!currentData) return;
+      const query = (document.getElementById("unresolvedSearch")?.value || "").trim().toLowerCase();
+      const reason = document.getElementById("reasonFilter")?.value || "all";
+      const items = (currentData.unresolved || []).filter(u => {
+        const hay = `${u.full_name} ${u.raw_title} ${u.inferred_function} ${u.reason}`.toLowerCase();
+        return (!query || hay.includes(query)) && (reason === "all" || reasonGroup(u.reason) === reason);
+      });
+      document.getElementById("unresolvedContainer").innerHTML = items.length ? items.map(u => `
+        <div class="unresolved-item ${window.selectedEmployeeId === u.employee_id ? "selected" : ""}" data-employee-id="${escapeHtml(u.employee_id)}" role="button" tabindex="0">
+          <div class="node-name">${escapeHtml(u.full_name)} <span class="badge warn">abstained</span></div>
+          <div class="node-title">${escapeHtml(u.raw_title)} · ${escapeHtml(u.inferred_function)}</div>
+          <div class="reason-text">${escapeHtml(u.reason)}</div>
+        </div>`).join("") : `<div class="empty-state">No employees match these unresolved filters.</div>`;
+      document.getElementById("unresolvedContainer").querySelectorAll("[data-employee-id]").forEach(el => {
+        el.addEventListener("click", () => inspectEmployee(el.dataset.employeeId));
+        el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); inspectEmployee(el.dataset.employeeId); } });
+      });
     }
 
     async function loadOrg() {
@@ -491,19 +572,28 @@ HTML_PAGE = """<!DOCTYPE html>
 
       resetInspector(comp.company_id);
 
+      const loadedCount = Object.keys(currentData.employees_by_id || {}).length;
+      const predictedCount = Object.values(currentData.employees_by_id || {}).filter(e => e.status === "predicted").length;
+      const rootCount = Object.values(currentData.employees_by_id || {}).filter(e => e.status === "root").length;
+      const abstainedCount = Object.values(currentData.employees_by_id || {}).filter(e => e.status === "abstained").length;
+      const notLoaded = Math.max(0, Number(comp.employee_count || 0) - loadedCount);
       document.getElementById("metricsBar").innerHTML = `
-        <span><strong>${comp.name}</strong> (${comp.company_id} · ${comp.industry} · ${comp.archetype} · ${comp.employee_count} staff)</span>
-        <span>Mode: <strong>${ms.label || currentMode}</strong></span>
-        <span>Benchmark Precision: <strong>${ms.precision ?? "—"}</strong></span>
-        <span>Benchmark Recall: <strong>${ms.recall ?? "—"}</strong></span>
-        <span>Ambiguous Abstention: <strong>${ms.ambig_abstain_pct ?? "—"}%</strong></span>
+        <div class="metric-card"><div class="metric-label">Employees in company</div><div class="metric-value">${Number(comp.employee_count || 0).toLocaleString()}</div><div class="metric-note">Company metadata count</div></div>
+        <div class="metric-card"><div class="metric-label">Loaded records</div><div class="metric-value">${loadedCount.toLocaleString()}</div><div class="metric-note">${rootCount} root · ${predictedCount} assigned</div></div>
+        <div class="metric-card"><div class="metric-label">In hierarchy</div><div class="metric-value">${treeCount.toLocaleString()}</div><div class="metric-note">Includes root employee(s)</div></div>
+        <div class="metric-card"><div class="metric-label">Abstained</div><div class="metric-value">${abstainedCount.toLocaleString()}</div><div class="metric-note">No reporting edge accepted</div></div>
+        <div class="metric-card"><div class="metric-label">Benchmark P / R</div><div class="metric-value">${ms.precision ?? "—"} / ${ms.recall ?? "—"}</div><div class="metric-note">Precision / recall · ${ms.ambig_abstain_pct ?? "—"}% ambiguous abstention</div></div>
       `;
+      document.getElementById("coverageNotice").innerHTML = notLoaded > 0
+        ? `<div class="coverage-note"><strong>Data coverage warning:</strong> company metadata lists ${Number(comp.employee_count).toLocaleString()} employees, but the inference dataset contains ${loadedCount.toLocaleString()} records (${notLoaded.toLocaleString()} fewer). These records cannot be classified by the current view. Check the generator output and inference input files.</div>`
+        : loadedCount > Number(comp.employee_count || 0)
+          ? `<div class="coverage-note"><strong>Data validation warning:</strong> ${loadedCount} inference records exceed the company metadata count of ${comp.employee_count}. Verify the input files.</div>` : "";
 
       document.getElementById("bannerCompanyName").textContent = `${comp.name} (${comp.company_id})`;
       document.getElementById("bannerCompanyMeta").textContent = `· ${comp.industry} · ${comp.archetype} · ${comp.employee_count} employees`;
 
       const filterBits = [
-        `<span class="badge">Function: ${dept === "all" ? "All" : dept}</span>`,
+        `<span class="badge">Function: ${dept === "all" ? "All" : escapeHtml(dept)}</span>`,
         search ? `<span class="badge">Search: "${search}"</span>` : "",
         `<span class="badge ok">${treeCount} in hierarchy</span>`,
         `<span class="badge warn">${unres.length} abstained</span>`,
@@ -514,22 +604,30 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("unresolvedCompanyTag").textContent = comp.company_id;
 
       const treeEl = document.getElementById("treeContainer");
+      window.collapsedNodes = window.collapsedNodes || new Set();
       treeEl.innerHTML = currentData.trees.length
         ? currentData.trees.map(renderNode).join("")
-        : `<div class="reason-text">No matching hierarchy nodes in ${comp.name} for this filter.</div>`;
+        : `<div class="empty-state">No matching hierarchy nodes for this filter.</div>`;
+      function bindTreeEvents() {
+        treeEl.querySelectorAll("[data-employee-id]").forEach(el => {
+          el.addEventListener("click", () => inspectEmployee(el.dataset.employeeId));
+          el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); inspectEmployee(el.dataset.employeeId); } });
+        });
+        treeEl.querySelectorAll("[data-toggle-id]").forEach(btn => btn.addEventListener("click", ev => {
+          ev.stopPropagation(); const id = btn.dataset.toggleId;
+          window.collapsedNodes.has(id) ? window.collapsedNodes.delete(id) : window.collapsedNodes.add(id);
+          treeEl.innerHTML = currentData.trees.map(renderNode).join("");
+          bindTreeEvents();
+        }));
+      }
+      bindTreeEvents();
 
       document.getElementById("unresolvedCount").textContent = unres.length;
-      document.getElementById("unresolvedContainer").innerHTML = unres.length
-        ? unres.map(u => `
-            <div class="node-row" onclick="inspectEmployee('${u.employee_id}')">
-              <div class="node-main">
-                <div class="node-name">${u.full_name} <span class="badge warn">abstained</span></div>
-                <div class="node-title">${u.raw_title} · ${u.inferred_function}</div>
-                <div class="reason-text">${u.reason}</div>
-              </div>
-            </div>
-          `).join("")
-        : `<div class="reason-text">No abstained employees in ${comp.name} under this filter.</div>`;
+      renderUnresolved();
+      if (!window.selectedEmployeeId || !currentData.employees_by_id[window.selectedEmployeeId]) {
+        const root = Object.values(currentData.employees_by_id).find(e => e.status === "root");
+        if (root) inspectEmployee(root.employee_id); else resetInspector(comp.company_id);
+      } else inspectEmployee(window.selectedEmployeeId);
     }
 
     loadCompanies();
