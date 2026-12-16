@@ -28,21 +28,58 @@ FUNCTION_ALIASES: dict[str, tuple[str, ...]] = {
     "Executive": ("executive", "chief executive", "ceo"),
 }
 
+# Exact sub-team identities, not broad buckets. Collapsing Enterprise and
+# Mid-Market into one generic "sales" track (for example) creates false ties.
+# Patterns intentionally avoid generic function words such as "product" so a
+# base title like "Product Manager" does not imply a specific sub-team.
 TRACK_PATTERNS: dict[str, tuple[str, ...]] = {
-    "platform": (r"\bplatform\b", r"\bcore systems\b", r"\bcore\b"),
-    "product_track": (r"\bproduct\b", r"\bgrowth\s*&?\s*onboarding\b", r"\bonboarding\b", r"\bintegrations\b"),
-    "analytics_ai": (r"\banalytics\b", r"\banalytics\s*&\s*bi\b", r"\bapplied ai\b", r"\bbi\b"),
-    "security_track": (r"\bcloud security\b", r"\bsecops\b", r"\biam\b", r"\bappsec\b"),
-    "sales_segment": (r"\benterprise\b", r"\bmid[- ]market\b", r"\bapac\b", r"\bemea\b"),
-    "marketing_track": (r"\bdemand gen\b", r"\bproduct marketing\b", r"\bbrand\b", r"\blifecycle\b"),
-    "finops_track": (r"\brevenue ops\b", r"\bstrategic finance\b", r"\bbusiness ops\b"),
+    "platform": (r"\bplatform\b",),
+    "core_systems": (r"\bcore systems\b",),
+    "core_product": (r"\bcore product\b",),
+    "growth_onboarding": (r"\bgrowth\s*&?\s*onboarding\b", r"\bonboarding\b"),
+    "integrations": (r"\bintegrations\b",),
+    "analytics_bi": (r"\banalytics\s*&\s*bi\b", r"\banalytics\b", r"\bbi\b"),
+    "applied_ai": (r"\bapplied ai\b",),
+    "cloud_security": (r"\bcloud security\b",),
+    "secops_iam": (r"\bsecops\b", r"\bsec ops\b", r"\biam\b"),
+    "appsec": (r"\bappsec\b",),
+    "enterprise_sales": (r"\benterprise\b",),
+    "mid_market_sales": (r"\bmid[- ]market\b",),
+    "apac_sales": (r"\bapac\b",),
+    "emea_sales": (r"\bemea\b",),
+    "demand_gen": (r"\bdemand gen\b",),
+    "product_marketing": (r"\bproduct marketing\b",),
+    "brand_lifecycle": (r"\bbrand\b", r"\blifecycle\b"),
+    "revenue_ops": (r"\brevenue ops\b", r"\brevops\b"),
+    "strategic_finance": (r"\bstrategic finance\b",),
+    "business_ops": (r"\bbusiness ops\b",),
 }
+
+# Recognized individual-contributor title forms and common directory abbreviations.
+# Unknown titles remain unknown; this is a whitelist of known role families.
+IC_TITLE_PATTERNS: tuple[str, ...] = (
+    r"\bsoftware engineer\b", r"\bswe\b", r"\bsde\b",
+    r"\bdata engineer\b", r"\bde\b",
+    r"\bsecurity engineer\b", r"\bsec eng\b",
+    r"\baccount executive\b", r"\bae\b",
+    r"\bproduct analyst\b", r"\bprod analyst\b",
+    r"\bgrowth marketer\b", r"\bmarketing specialist\b",
+    r"\boperations analyst\b", r"\bops analyst\b",
+    r"\bfinance analyst\b", r"\bsecurity analyst\b",
+    r"\bproduct designer\b", r"\bux designer\b",
+)
+
 
 # Management authority is deliberately separate from technical seniority.
 # A Principal/Staff Engineer can be highly senior without being a manager.
 TITLE_RULES: tuple[tuple[int, str, tuple[str, ...]], ...] = (
     (5, "executive", (r"\bchief executive officer\b", r"\bceo\b", r"\bpresident\b")),
-    (4, "executive_leader", (r"\bsvp\b", r"\bsenior vice president\b", r"\bvice president\b", r"\bvp\b", r"\bhead\b", r"\bchief technology officer\b", r"\bcto\b", r"\bcfo\b", r"\bciso\b", r"\bcoo\b")),
+    (4, "executive_leader", (r"\bsvp\b", r"\bsenior vice president\b", r"\bvice president\b", r"\bvp\b", r"\bhead\b", r"\bchief technology officer\b", r"\bchief data officer\b",
+        r"\bchief product officer\b", r"\bchief marketing officer\b",
+        r"\bchief revenue officer\b", r"\bchief information officer\b",
+        r"\bchief people officer\b", r"\bcto\b", r"\bcfo\b",
+        r"\bciso\b", r"\bcoo\b", r"\bcdo\b", r"\bcpo\b",
+        r"\bcmo\b", r"\bcro\b", r"\bcio\b", r"\bchro\b")),
     (3, "director", (r"\bsenior director\b", r"\bdirector\b", r"\bdir\b", r"\bchief of staff\b")),
     (2, "manager", (r"\bsenior manager\b", r"\bmanager\b", r"\bmgr\b", r"\bteam lead\b", r"\btech lead\b", r"\blead\b")),
 )
@@ -121,7 +158,7 @@ def parse_title_and_seniority(raw_title: str, department: str) -> tuple[str, int
         if any(re.search(pattern, text) for pattern in patterns):
             seniority, role_type = rank, role
             break
-    if seniority == 0 and re.search(r"\b(senior|sr\.?|staff|principal|specialist|analyst|engineer|associate|coordinator|representative|executive)\b", text):
+    if seniority == 0 and any(re.search(pattern, text) for pattern in IC_TITLE_PATTERNS):
         seniority, role_type = 1, "individual_contributor"
 
     if seniority == 5:
@@ -151,6 +188,7 @@ def _enrich(rows: list[dict]) -> list[dict]:
             "has_ambig_title": ambiguous,
             "tracks": tracks,
             "is_managerial": seniority >= 2,
+            "role_type": "managerial" if seniority >= 2 else ("individual_contributor" if seniority == 1 else "unknown"),
             "seniority_known": seniority > 0,
         })
     return enriched
@@ -526,9 +564,9 @@ def main(data_dir: str = "data") -> None:
         "company_files": company_files,
         "employee_count": len(noisy),
         "inference_metadata": {
-            "engine_version": "2.2-conservative-sharded",
+            "engine_version": "2.3-track-aware-sharded",
             "confidence_semantics": "Evidence-strength index; not a calibrated probability.",
-            "features": ["function_match", "management_level_gap", "managerial_authority", "specialization_track", "title_ambiguity", "unknown_seniority_abstention", "conservative_cross_function_fallback"],
+            "features": ["function_match", "management_level_gap", "managerial_authority", "exact_specialization_track", "title_ambiguity", "expanded_ic_title_aliases", "expanded_c_suite_title_aliases", "unknown_seniority_abstention", "conservative_cross_function_fallback"],
         },
     }
     index_path = base / "inferred_org_index.json"

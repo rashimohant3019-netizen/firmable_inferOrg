@@ -30,5 +30,34 @@ class InferenceTests(unittest.TestCase):
         self.assertEqual(result["x"]["status"], "abstained")
         self.assertEqual(result["x"]["reason"], "unknown_seniority_title")
 
+    def test_common_swe_abbreviation_is_recognized_as_ic(self):
+        fn, seniority, *_ = parse_title_and_seniority("SWE", "Engineering")
+        self.assertEqual(fn, "Engineering")
+        self.assertEqual(seniority, 1)
+
+    def test_exact_sales_tracks_distinguish_peer_managers(self):
+        from infer_org import _enrich, score_candidate
+        employee = _enrich([{
+            "employee_id": "e1", "raw_title": "Account Executive (Mid-Market)",
+            "department": "Sales & RevOps",
+        }])[0]
+        enterprise_manager = _enrich([{
+            "employee_id": "m1", "raw_title": "Sales Manager - Enterprise",
+            "department": "Sales & RevOps",
+        }])[0]
+        mid_market_manager = _enrich([{
+            "employee_id": "m2", "raw_title": "Sales Manager - Mid-Market",
+            "department": "Sales & RevOps",
+        }])[0]
+        enterprise_score, _ = score_candidate(employee, enterprise_manager)
+        mid_market_score, _ = score_candidate(employee, mid_market_manager)
+        self.assertGreater(mid_market_score, enterprise_score)
+        self.assertGreater(mid_market_score - enterprise_score, 0.075)
+
+    def test_chief_data_officer_is_executive_manager_candidate(self):
+        fn, seniority, *_ = parse_title_and_seniority("Chief Data Officer", "Data & AI")
+        self.assertEqual(fn, "Data & AI")
+        self.assertEqual(seniority, 4)
+
 if __name__ == "__main__":
     unittest.main()
