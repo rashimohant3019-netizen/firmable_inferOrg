@@ -38,7 +38,7 @@ TRACK_PATTERNS: dict[str, tuple[str, ...]] = {
     "analytics_bi": (r"\banalytics\b", r"\banalytics\s*&\s*bi\b", r"\bbi\b"),
     "applied_ai": (r"\bapplied ai\b",),
     "cloud_security": (r"\bcloud security\b",),
-    "secops_iam": (r"\bsecops\b", r"\biam\b"),
+    "secops_iam": (r"\bsecops\s*&?\s*iam\b", r"\biam\b"),
     "appsec": (r"\bappsec\b",),
     "sales_enterprise": (r"\benterprise\b",),
     "sales_mid_market": (r"\bmid[- ]market\b",),
@@ -101,11 +101,11 @@ def infer_function_from_title(title: str) -> str:
     text = f" {_clean(title)} "
     # More specific patterns first to avoid broad tokens winning prematurely.
     checks = [
-        ("Security", (r"\bsecurity\b", r"\bsecops\b", r"\bsec ops\b", r"\bappsec\b", r"\bciso\b", r"\biam\b")),
-        ("Data & AI", (r"\bdata\b", r"\banalytics\b", r"\bapplied ai\b", r"\bmachine learning\b", r"\bml\b", r"\bbi\b")),
+        ("Security", (r"\bsecurity\b", r"\bsecops\b", r"\bsec ops\b", r"\bsec(?:urity)?\s+eng(?:ineer)?\b", r"\bappsec\b", r"\bciso\b", r"\biam\b")),
+        ("Data & AI", (r"\bdata\b", r"\bde\b", r"\banalytics\b", r"\bapplied ai\b", r"\bmachine learning\b", r"\bml\b", r"\bbi\b")),
         ("Engineering", (r"\bengineering\b", r"\bengineer\b", r"\beng\b", r"\bsoftware\b", r"\bswe\b", r"\bplatform\b", r"\bcto\b")),
         ("Sales & RevOps", (r"\bsales\b", r"\brevops\b", r"\brevenue operations\b", r"\baccount executive\b", r"\bae\b")),
-        ("Marketing", (r"\bmarketing\b", r"\bmktg\b", r"\bdemand gen\b")),
+        ("Marketing", (r"\bmarketing\b", r"\bmarketer\b", r"\bmktg\b", r"\bdemand gen\b")),
         ("Product", (r"\bproduct\b", r"\bprod\b")),
         ("Finance & Ops", (r"\bfinance\b", r"\bfin\b", r"\boperations\b", r"\bops\b", r"\bchief of staff\b")),
     ]
@@ -141,7 +141,10 @@ def parse_title_and_seniority(raw_title: str, department: str) -> tuple[str, int
     text = _clean(raw_title)
     department_function = normalize_department(department)
     title_function = infer_function_from_title(text)
-    function = department_function or title_function
+    # A specific, recognizable title is stronger evidence than a possibly
+    # stale or misclassified department field. Use the department only when
+    # the title itself does not identify a function.
+    function = title_function if title_function != "Unknown" else department_function
 
     seniority = 1
     role_type = "individual_contributor"
@@ -445,9 +448,14 @@ def evaluate_mode(
             by_arch[archetype]["tp"] += 1
             by_function[function]["tp"] += 1
         elif predicted_manager and predicted_manager != true_manager:
+            # A wrong parent creates both an unsupported predicted edge (FP)
+            # and a missed true edge (FN). Counting only FP overstates recall.
             fp += 1
+            fn += 1
             by_arch[archetype]["fp"] += 1
+            by_arch[archetype]["fn"] += 1
             by_function[function]["fp"] += 1
+            by_function[function]["fn"] += 1
             if inspect_fp_functions and function in inspect_fp_functions and len(fp_examples) < 12:
                 fp_examples.append((emp_id, function, noisy_by_id.get(emp_id, {}), predicted_manager, true_manager, prediction.get("reason", "")))
         elif not predicted_manager and true_manager:
@@ -557,9 +565,9 @@ def main(data_dir: str = "data") -> None:
         "company_files": company_files,
         "employee_count": len(noisy),
         "inference_metadata": {
-            "engine_version": "2.2-specialization-disambiguation",
+            "engine_version": "2.3-title-and-track-disambiguation",
             "confidence_semantics": "Evidence-strength index; not a calibrated probability.",
-            "features": ["function_match", "management_level_gap", "managerial_authority", "function_specific_subteam_match", "conflicting_subteam_penalty", "location_weak_signal", "title_ambiguity"],
+            "features": ["function_match", "management_level_gap", "managerial_authority", "function_specific_subteam_match", "title_overrides_stale_department_when_specific", "precise_security_track_extraction", "conflicting_subteam_penalty", "location_weak_signal", "title_ambiguity"],
         },
     }
     index_path = base / "inferred_org_index.json"

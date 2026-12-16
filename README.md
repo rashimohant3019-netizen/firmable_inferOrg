@@ -1,60 +1,25 @@
-﻿# Firmable Org Chart Inference — Recall Improvement
+﻿# Firmable Org Chart Inference — v2.3
 
-This revision improves reporting-line inference by extracting **function-specific sub-team labels** instead of grouping unrelated teams into broad track categories.
+This revision focuses on recoverable abstentions caused by inconsistent department labels and overlapping security sub-team extraction.
 
-## Main change
-
-Previously, `Enterprise` and `Mid-Market` both mapped to `sales_segment`; `Core Product` and `Growth & Onboarding` both mapped to `product_track`. Employees in these teams therefore received equal scores for different managers and were unnecessarily abstained.
-
-The updated parser distinguishes:
-
-- Engineering: Platform, Product, Core Systems
-- Data & AI: Data Platform, Analytics & BI, Applied AI
-- Security: Cloud Security, SecOps & IAM, AppSec
-- Sales & RevOps: Enterprise, Mid-Market, APAC & EMEA
-- Marketing: Demand Gen, Product Marketing, Brand & Lifecycle
-- Product: Core Product, Growth & Onboarding, Integrations
-- Finance & Ops: Revenue Ops, Strategic Finance, Business Ops
-
-Track extraction is function-aware, so a word such as `Product` is interpreted in the context of Engineering vs Product teams. Unresolved peer ties still abstain.
-
-## Benchmark (seed 42, 500 companies, 109,955 employees)
-
-| Mode | Previous precision | New precision | Previous recall | New recall |
-|---|---:|---:|---:|---:|
-| High-Precision / Strict | 97.8% | **98.3%** | 44.1% | **71.4%** |
-| Best-Effort | 86.9% | **90.4%** | 70.0% | **80.6%** |
-
-These are synthetic benchmark results, not real-world accuracy guarantees. Precision/recall should also be checked on additional generator seeds and held-out companies before making generalization claims.
+## Changes
+- Specific, recognizable job titles now override stale/misclassified department labels. The department remains the fallback when a title does not identify a function.
+- Recognizes common abbreviated titles including `Sec Eng`, `DE`, and `Growth Marketer` when department data is missing or incorrect.
+- `SecOps Manager - Cloud Security` no longer receives a false `SecOps & IAM` track merely because `SecOps` appears in the job-family prefix.
+- Keeps abstention for genuinely indistinguishable candidates. No arbitrary tie-breaking was added.
+- Preserves the existing app and sharded JSON output structure.
 
 ## Run locally
-
 ```bash
 python generator.py
 python infer_org.py --data-dir data
 python app.py
 ```
 
-Open `http://127.0.0.1:8000`.
-
 ## Tests
-
 ```bash
 python -m unittest -v
 ```
 
-## Deployment
-
-Keep the existing sharded data format. For Render, generate data during build:
-
-```bash
-python generator.py && python infer_org.py --data-dir data
-```
-
-Start command:
-
-```bash
-python app.py
-```
-
-The app and API structure are unchanged; only inference logic, track metadata and the benchmark outputs are updated.
+## Benchmark
+The v2.3 comparison in the accompanying handoff was run on the same 500-company, 110,517-employee synthetic dataset and seed as v2.2. Confidence is an evidence-strength index, not a calibrated probability. Synthetic benchmark results should be validated on additional seeds and held-out companies before being generalized.

@@ -64,6 +64,56 @@ class SpecializationInferenceTests(unittest.TestCase):
         self.assertEqual(function, "Sales & RevOps")
         self.assertEqual(seniority, 2)
 
+    def test_specific_title_overrides_stale_department(self):
+        function, *_ = parse_title_and_seniority("Sec Eng", "Engineering")
+        self.assertEqual(function, "Security")
+
+    def test_growth_marketer_title_is_recognized_without_department(self):
+        function, *_ = parse_title_and_seniority("Senior Growth Marketer", "")
+        self.assertEqual(function, "Marketing")
+
+    def test_data_engineer_abbreviation_is_recognized(self):
+        function, *_ = parse_title_and_seniority("Sr. DE", "")
+        self.assertEqual(function, "Data & AI")
+
+    def test_misclassified_department_does_not_hide_security_manager(self):
+        rows = [
+            {"employee_id": "ceo", "raw_title": "Chief Executive Officer", "department": "Executive"},
+            {"employee_id": "vp", "raw_title": "Head of Security", "department": "Security"},
+            {"employee_id": "sec_mgr", "raw_title": "SecOps Manager", "department": "Security"},
+            {"employee_id": "sec_eng", "raw_title": "Sec Eng", "department": "Engineering"},
+        ]
+        result = {item["employee_id"]: item for item in infer_company_mode(rows, "strict")}
+        self.assertEqual(result["sec_eng"]["pred_manager_id"], "sec_mgr")
+
+    def test_security_role_prefix_does_not_create_false_secops_iam_track(self):
+        cloud = extract_tracks("SecOps Manager - Cloud Security", "Security")
+        iam = extract_tracks("SecOps Manager - SecOps & IAM", "Security")
+        self.assertIn("cloud_security", cloud)
+        self.assertNotIn("secops_iam", cloud)
+        self.assertIn("secops_iam", iam)
+
+    def test_wrong_parent_counts_as_both_false_positive_and_false_negative(self):
+        from infer_org import evaluate_mode
+        rows = [
+            {"employee_id": "ceo", "company_id": "c", "raw_title": "Chief Executive Officer", "department": "Executive"},
+            {"employee_id": "vp", "company_id": "c", "raw_title": "VP of Engineering", "department": "Engineering"},
+            {"employee_id": "platform_mgr", "company_id": "c", "raw_title": "Engineering Manager - Platform", "department": "Engineering"},
+            {"employee_id": "product_mgr", "company_id": "c", "raw_title": "Engineering Manager - Product", "department": "Engineering"},
+            {"employee_id": "ic", "company_id": "c", "raw_title": "Software Engineer (Platform)", "department": "Engineering"},
+        ]
+        truth = {
+            "ceo": {"employee_id": "ceo", "company_id": "c", "true_manager_id": "", "true_function": "Executive", "is_ambiguous": "false"},
+            "vp": {"employee_id": "vp", "company_id": "c", "true_manager_id": "ceo", "true_function": "Engineering", "is_ambiguous": "false"},
+            "platform_mgr": {"employee_id": "platform_mgr", "company_id": "c", "true_manager_id": "vp", "true_function": "Engineering", "is_ambiguous": "false"},
+            "product_mgr": {"employee_id": "product_mgr", "company_id": "c", "true_manager_id": "vp", "true_function": "Engineering", "is_ambiguous": "false"},
+            # Deliberately set the other manager as truth to exercise the metric.
+            "ic": {"employee_id": "ic", "company_id": "c", "true_manager_id": "product_mgr", "true_function": "Engineering", "is_ambiguous": "false"},
+        }
+        summary, _ = evaluate_mode("strict", {"c": rows}, truth, {"c": {"archetype": "growth"}})
+        self.assertEqual(summary["fp"], 1)
+        self.assertEqual(summary["fn"], 1)  # the deliberately missed true IC parent
+
 
 if __name__ == "__main__":
     unittest.main()
