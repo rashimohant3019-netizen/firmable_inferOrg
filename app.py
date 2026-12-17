@@ -27,6 +27,9 @@ def load_dataset() -> tuple[list[dict], dict, dict[str, str]]:
 
 
 COMPANIES, MODES_SUMMARY, COMPANY_FILES = load_dataset()
+EVALUATION_REPORT_PATH = DATA_DIR / "evaluation_report.json"
+EVALUATION_REPORT = (json.loads(EVALUATION_REPORT_PATH.read_text(encoding="utf-8"))
+                     if EVALUATION_REPORT_PATH.exists() else {})
 COMPANIES_BY_ID = {c["company_id"]: c for c in COMPANIES}
 
 
@@ -738,8 +741,20 @@ class OrgHandler(BaseHTTPRequestHandler):
             self._send_html(HTML_PAGE)
             return
 
+        if path == "/health":
+            self._send_json({"status": "ok", "company_count": len(COMPANIES)})
+            return
+
         if path == "/api/meta":
-            self._send_json({"company_count": len(COMPANIES), "modes_summary": MODES_SUMMARY})
+            self._send_json({"company_count": len(COMPANIES), "modes_summary": MODES_SUMMARY,
+                             "evaluation_available": bool(EVALUATION_REPORT)})
+            return
+
+        if path == "/api/evaluation":
+            if not EVALUATION_REPORT:
+                self._send_json({"detail": "Evaluation report not found. Run python evaluate.py --data-dir data."}, status_code=404)
+                return
+            self._send_json(EVALUATION_REPORT)
             return
 
         if path == "/api/companies":

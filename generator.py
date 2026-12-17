@@ -345,8 +345,9 @@ def generate_company(company_idx: int, rng: random.Random) -> tuple[dict, list[d
     return company_meta, nodes
 
 
-def main(num_companies: int = 500, out_dir: str = "data") -> None:
-    rng = random.Random(SEED)
+def main(num_companies: int = 500, out_dir: str = "data", seed: int = SEED) -> None:
+    """Generate a reproducible synthetic dataset for the supplied seed."""
+    rng = random.Random(seed)
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -407,8 +408,14 @@ def main(num_companies: int = 500, out_dir: str = "data") -> None:
         writer.writeheader()
         writer.writerows([{k: r[k] for k in truth_fields} for r in truth_rows])
 
-    print(f"Generated {len(companies)} companies and {len(noisy_rows)} employee records in '{out_dir}/'.")
+    print(f"Generated {len(companies)} companies and {len(noisy_rows)} employee records in '{out_dir}/' (seed={seed}).")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description="Generate synthetic org-chart data.")
+    parser.add_argument("--num-companies", type=int, default=500)
+    parser.add_argument("--out-dir", default="data")
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    main(args.num_companies, args.out_dir, args.seed)

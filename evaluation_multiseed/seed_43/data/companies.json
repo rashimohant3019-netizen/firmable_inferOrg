@@ -1,0 +1,3502 @@
+[
+  {
+    "company_id": "CMP_0001",
+    "name": "CMP_0001 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 144
+  },
+  {
+    "company_id": "CMP_0002",
+    "name": "CMP_0002 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0003",
+    "name": "CMP_0003 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 141
+  },
+  {
+    "company_id": "CMP_0004",
+    "name": "CMP_0004 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 283
+  },
+  {
+    "company_id": "CMP_0005",
+    "name": "CMP_0005 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 136
+  },
+  {
+    "company_id": "CMP_0006",
+    "name": "CMP_0006 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 416
+  },
+  {
+    "company_id": "CMP_0007",
+    "name": "CMP_0007 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 194
+  },
+  {
+    "company_id": "CMP_0008",
+    "name": "CMP_0008 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 300
+  },
+  {
+    "company_id": "CMP_0009",
+    "name": "CMP_0009 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 101
+  },
+  {
+    "company_id": "CMP_0010",
+    "name": "CMP_0010 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0011",
+    "name": "CMP_0011 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 176
+  },
+  {
+    "company_id": "CMP_0012",
+    "name": "CMP_0012 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 399
+  },
+  {
+    "company_id": "CMP_0013",
+    "name": "CMP_0013 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 356
+  },
+  {
+    "company_id": "CMP_0014",
+    "name": "CMP_0014 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 122
+  },
+  {
+    "company_id": "CMP_0015",
+    "name": "CMP_0015 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 137
+  },
+  {
+    "company_id": "CMP_0016",
+    "name": "CMP_0016 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0017",
+    "name": "CMP_0017 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 361
+  },
+  {
+    "company_id": "CMP_0018",
+    "name": "CMP_0018 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 169
+  },
+  {
+    "company_id": "CMP_0019",
+    "name": "CMP_0019 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 165
+  },
+  {
+    "company_id": "CMP_0020",
+    "name": "CMP_0020 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 291
+  },
+  {
+    "company_id": "CMP_0021",
+    "name": "CMP_0021 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 243
+  },
+  {
+    "company_id": "CMP_0022",
+    "name": "CMP_0022 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 409
+  },
+  {
+    "company_id": "CMP_0023",
+    "name": "CMP_0023 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 269
+  },
+  {
+    "company_id": "CMP_0024",
+    "name": "CMP_0024 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 266
+  },
+  {
+    "company_id": "CMP_0025",
+    "name": "CMP_0025 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 417
+  },
+  {
+    "company_id": "CMP_0026",
+    "name": "CMP_0026 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 406
+  },
+  {
+    "company_id": "CMP_0027",
+    "name": "CMP_0027 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 122
+  },
+  {
+    "company_id": "CMP_0028",
+    "name": "CMP_0028 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 116
+  },
+  {
+    "company_id": "CMP_0029",
+    "name": "CMP_0029 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0030",
+    "name": "CMP_0030 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 178
+  },
+  {
+    "company_id": "CMP_0031",
+    "name": "CMP_0031 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 234
+  },
+  {
+    "company_id": "CMP_0032",
+    "name": "CMP_0032 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 141
+  },
+  {
+    "company_id": "CMP_0033",
+    "name": "CMP_0033 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 186
+  },
+  {
+    "company_id": "CMP_0034",
+    "name": "CMP_0034 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 218
+  },
+  {
+    "company_id": "CMP_0035",
+    "name": "CMP_0035 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 115
+  },
+  {
+    "company_id": "CMP_0036",
+    "name": "CMP_0036 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 162
+  },
+  {
+    "company_id": "CMP_0037",
+    "name": "CMP_0037 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 290
+  },
+  {
+    "company_id": "CMP_0038",
+    "name": "CMP_0038 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 134
+  },
+  {
+    "company_id": "CMP_0039",
+    "name": "CMP_0039 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 120
+  },
+  {
+    "company_id": "CMP_0040",
+    "name": "CMP_0040 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 184
+  },
+  {
+    "company_id": "CMP_0041",
+    "name": "CMP_0041 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 113
+  },
+  {
+    "company_id": "CMP_0042",
+    "name": "CMP_0042 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 143
+  },
+  {
+    "company_id": "CMP_0043",
+    "name": "CMP_0043 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 177
+  },
+  {
+    "company_id": "CMP_0044",
+    "name": "CMP_0044 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 317
+  },
+  {
+    "company_id": "CMP_0045",
+    "name": "CMP_0045 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 129
+  },
+  {
+    "company_id": "CMP_0046",
+    "name": "CMP_0046 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 189
+  },
+  {
+    "company_id": "CMP_0047",
+    "name": "CMP_0047 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 353
+  },
+  {
+    "company_id": "CMP_0048",
+    "name": "CMP_0048 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 116
+  },
+  {
+    "company_id": "CMP_0049",
+    "name": "CMP_0049 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 405
+  },
+  {
+    "company_id": "CMP_0050",
+    "name": "CMP_0050 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 118
+  },
+  {
+    "company_id": "CMP_0051",
+    "name": "CMP_0051 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 114
+  },
+  {
+    "company_id": "CMP_0052",
+    "name": "CMP_0052 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 402
+  },
+  {
+    "company_id": "CMP_0053",
+    "name": "CMP_0053 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 245
+  },
+  {
+    "company_id": "CMP_0054",
+    "name": "CMP_0054 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 110
+  },
+  {
+    "company_id": "CMP_0055",
+    "name": "CMP_0055 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 200
+  },
+  {
+    "company_id": "CMP_0056",
+    "name": "CMP_0056 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0057",
+    "name": "CMP_0057 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0058",
+    "name": "CMP_0058 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 372
+  },
+  {
+    "company_id": "CMP_0059",
+    "name": "CMP_0059 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 304
+  },
+  {
+    "company_id": "CMP_0060",
+    "name": "CMP_0060 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 134
+  },
+  {
+    "company_id": "CMP_0061",
+    "name": "CMP_0061 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 110
+  },
+  {
+    "company_id": "CMP_0062",
+    "name": "CMP_0062 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 357
+  },
+  {
+    "company_id": "CMP_0063",
+    "name": "CMP_0063 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 139
+  },
+  {
+    "company_id": "CMP_0064",
+    "name": "CMP_0064 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 139
+  },
+  {
+    "company_id": "CMP_0065",
+    "name": "CMP_0065 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 305
+  },
+  {
+    "company_id": "CMP_0066",
+    "name": "CMP_0066 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 203
+  },
+  {
+    "company_id": "CMP_0067",
+    "name": "CMP_0067 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 375
+  },
+  {
+    "company_id": "CMP_0068",
+    "name": "CMP_0068 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 230
+  },
+  {
+    "company_id": "CMP_0069",
+    "name": "CMP_0069 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 186
+  },
+  {
+    "company_id": "CMP_0070",
+    "name": "CMP_0070 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 154
+  },
+  {
+    "company_id": "CMP_0071",
+    "name": "CMP_0071 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 173
+  },
+  {
+    "company_id": "CMP_0072",
+    "name": "CMP_0072 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 183
+  },
+  {
+    "company_id": "CMP_0073",
+    "name": "CMP_0073 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 168
+  },
+  {
+    "company_id": "CMP_0074",
+    "name": "CMP_0074 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 203
+  },
+  {
+    "company_id": "CMP_0075",
+    "name": "CMP_0075 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 321
+  },
+  {
+    "company_id": "CMP_0076",
+    "name": "CMP_0076 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 233
+  },
+  {
+    "company_id": "CMP_0077",
+    "name": "CMP_0077 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 251
+  },
+  {
+    "company_id": "CMP_0078",
+    "name": "CMP_0078 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 262
+  },
+  {
+    "company_id": "CMP_0079",
+    "name": "CMP_0079 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 185
+  },
+  {
+    "company_id": "CMP_0080",
+    "name": "CMP_0080 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 173
+  },
+  {
+    "company_id": "CMP_0081",
+    "name": "CMP_0081 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0082",
+    "name": "CMP_0082 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 200
+  },
+  {
+    "company_id": "CMP_0083",
+    "name": "CMP_0083 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 341
+  },
+  {
+    "company_id": "CMP_0084",
+    "name": "CMP_0084 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 109
+  },
+  {
+    "company_id": "CMP_0085",
+    "name": "CMP_0085 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 220
+  },
+  {
+    "company_id": "CMP_0086",
+    "name": "CMP_0086 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 119
+  },
+  {
+    "company_id": "CMP_0087",
+    "name": "CMP_0087 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 142
+  },
+  {
+    "company_id": "CMP_0088",
+    "name": "CMP_0088 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 188
+  },
+  {
+    "company_id": "CMP_0089",
+    "name": "CMP_0089 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 294
+  },
+  {
+    "company_id": "CMP_0090",
+    "name": "CMP_0090 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 178
+  },
+  {
+    "company_id": "CMP_0091",
+    "name": "CMP_0091 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 312
+  },
+  {
+    "company_id": "CMP_0092",
+    "name": "CMP_0092 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 201
+  },
+  {
+    "company_id": "CMP_0093",
+    "name": "CMP_0093 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 263
+  },
+  {
+    "company_id": "CMP_0094",
+    "name": "CMP_0094 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 186
+  },
+  {
+    "company_id": "CMP_0095",
+    "name": "CMP_0095 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 136
+  },
+  {
+    "company_id": "CMP_0096",
+    "name": "CMP_0096 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 231
+  },
+  {
+    "company_id": "CMP_0097",
+    "name": "CMP_0097 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 168
+  },
+  {
+    "company_id": "CMP_0098",
+    "name": "CMP_0098 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0099",
+    "name": "CMP_0099 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 309
+  },
+  {
+    "company_id": "CMP_0100",
+    "name": "CMP_0100 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 418
+  },
+  {
+    "company_id": "CMP_0101",
+    "name": "CMP_0101 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 364
+  },
+  {
+    "company_id": "CMP_0102",
+    "name": "CMP_0102 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 324
+  },
+  {
+    "company_id": "CMP_0103",
+    "name": "CMP_0103 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 325
+  },
+  {
+    "company_id": "CMP_0104",
+    "name": "CMP_0104 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 316
+  },
+  {
+    "company_id": "CMP_0105",
+    "name": "CMP_0105 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 304
+  },
+  {
+    "company_id": "CMP_0106",
+    "name": "CMP_0106 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 314
+  },
+  {
+    "company_id": "CMP_0107",
+    "name": "CMP_0107 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 392
+  },
+  {
+    "company_id": "CMP_0108",
+    "name": "CMP_0108 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 360
+  },
+  {
+    "company_id": "CMP_0109",
+    "name": "CMP_0109 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 104
+  },
+  {
+    "company_id": "CMP_0110",
+    "name": "CMP_0110 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 257
+  },
+  {
+    "company_id": "CMP_0111",
+    "name": "CMP_0111 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0112",
+    "name": "CMP_0112 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 232
+  },
+  {
+    "company_id": "CMP_0113",
+    "name": "CMP_0113 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 206
+  },
+  {
+    "company_id": "CMP_0114",
+    "name": "CMP_0114 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 230
+  },
+  {
+    "company_id": "CMP_0115",
+    "name": "CMP_0115 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 289
+  },
+  {
+    "company_id": "CMP_0116",
+    "name": "CMP_0116 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 166
+  },
+  {
+    "company_id": "CMP_0117",
+    "name": "CMP_0117 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0118",
+    "name": "CMP_0118 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 113
+  },
+  {
+    "company_id": "CMP_0119",
+    "name": "CMP_0119 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0120",
+    "name": "CMP_0120 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 184
+  },
+  {
+    "company_id": "CMP_0121",
+    "name": "CMP_0121 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 140
+  },
+  {
+    "company_id": "CMP_0122",
+    "name": "CMP_0122 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 341
+  },
+  {
+    "company_id": "CMP_0123",
+    "name": "CMP_0123 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 244
+  },
+  {
+    "company_id": "CMP_0124",
+    "name": "CMP_0124 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 334
+  },
+  {
+    "company_id": "CMP_0125",
+    "name": "CMP_0125 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 121
+  },
+  {
+    "company_id": "CMP_0126",
+    "name": "CMP_0126 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 138
+  },
+  {
+    "company_id": "CMP_0127",
+    "name": "CMP_0127 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 129
+  },
+  {
+    "company_id": "CMP_0128",
+    "name": "CMP_0128 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 386
+  },
+  {
+    "company_id": "CMP_0129",
+    "name": "CMP_0129 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 113
+  },
+  {
+    "company_id": "CMP_0130",
+    "name": "CMP_0130 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 140
+  },
+  {
+    "company_id": "CMP_0131",
+    "name": "CMP_0131 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 137
+  },
+  {
+    "company_id": "CMP_0132",
+    "name": "CMP_0132 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 335
+  },
+  {
+    "company_id": "CMP_0133",
+    "name": "CMP_0133 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 398
+  },
+  {
+    "company_id": "CMP_0134",
+    "name": "CMP_0134 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 131
+  },
+  {
+    "company_id": "CMP_0135",
+    "name": "CMP_0135 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 116
+  },
+  {
+    "company_id": "CMP_0136",
+    "name": "CMP_0136 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 147
+  },
+  {
+    "company_id": "CMP_0137",
+    "name": "CMP_0137 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 148
+  },
+  {
+    "company_id": "CMP_0138",
+    "name": "CMP_0138 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 115
+  },
+  {
+    "company_id": "CMP_0139",
+    "name": "CMP_0139 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 105
+  },
+  {
+    "company_id": "CMP_0140",
+    "name": "CMP_0140 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 406
+  },
+  {
+    "company_id": "CMP_0141",
+    "name": "CMP_0141 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 312
+  },
+  {
+    "company_id": "CMP_0142",
+    "name": "CMP_0142 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 343
+  },
+  {
+    "company_id": "CMP_0143",
+    "name": "CMP_0143 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 220
+  },
+  {
+    "company_id": "CMP_0144",
+    "name": "CMP_0144 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 215
+  },
+  {
+    "company_id": "CMP_0145",
+    "name": "CMP_0145 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 114
+  },
+  {
+    "company_id": "CMP_0146",
+    "name": "CMP_0146 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 103
+  },
+  {
+    "company_id": "CMP_0147",
+    "name": "CMP_0147 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 375
+  },
+  {
+    "company_id": "CMP_0148",
+    "name": "CMP_0148 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 128
+  },
+  {
+    "company_id": "CMP_0149",
+    "name": "CMP_0149 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 159
+  },
+  {
+    "company_id": "CMP_0150",
+    "name": "CMP_0150 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 115
+  },
+  {
+    "company_id": "CMP_0151",
+    "name": "CMP_0151 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 217
+  },
+  {
+    "company_id": "CMP_0152",
+    "name": "CMP_0152 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 319
+  },
+  {
+    "company_id": "CMP_0153",
+    "name": "CMP_0153 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 156
+  },
+  {
+    "company_id": "CMP_0154",
+    "name": "CMP_0154 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 244
+  },
+  {
+    "company_id": "CMP_0155",
+    "name": "CMP_0155 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 208
+  },
+  {
+    "company_id": "CMP_0156",
+    "name": "CMP_0156 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 103
+  },
+  {
+    "company_id": "CMP_0157",
+    "name": "CMP_0157 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 240
+  },
+  {
+    "company_id": "CMP_0158",
+    "name": "CMP_0158 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 417
+  },
+  {
+    "company_id": "CMP_0159",
+    "name": "CMP_0159 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 409
+  },
+  {
+    "company_id": "CMP_0160",
+    "name": "CMP_0160 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 109
+  },
+  {
+    "company_id": "CMP_0161",
+    "name": "CMP_0161 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 349
+  },
+  {
+    "company_id": "CMP_0162",
+    "name": "CMP_0162 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 179
+  },
+  {
+    "company_id": "CMP_0163",
+    "name": "CMP_0163 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 107
+  },
+  {
+    "company_id": "CMP_0164",
+    "name": "CMP_0164 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 255
+  },
+  {
+    "company_id": "CMP_0165",
+    "name": "CMP_0165 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 148
+  },
+  {
+    "company_id": "CMP_0166",
+    "name": "CMP_0166 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 326
+  },
+  {
+    "company_id": "CMP_0167",
+    "name": "CMP_0167 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 249
+  },
+  {
+    "company_id": "CMP_0168",
+    "name": "CMP_0168 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 257
+  },
+  {
+    "company_id": "CMP_0169",
+    "name": "CMP_0169 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 184
+  },
+  {
+    "company_id": "CMP_0170",
+    "name": "CMP_0170 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 248
+  },
+  {
+    "company_id": "CMP_0171",
+    "name": "CMP_0171 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 366
+  },
+  {
+    "company_id": "CMP_0172",
+    "name": "CMP_0172 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 215
+  },
+  {
+    "company_id": "CMP_0173",
+    "name": "CMP_0173 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 110
+  },
+  {
+    "company_id": "CMP_0174",
+    "name": "CMP_0174 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 200
+  },
+  {
+    "company_id": "CMP_0175",
+    "name": "CMP_0175 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 178
+  },
+  {
+    "company_id": "CMP_0176",
+    "name": "CMP_0176 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 207
+  },
+  {
+    "company_id": "CMP_0177",
+    "name": "CMP_0177 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 128
+  },
+  {
+    "company_id": "CMP_0178",
+    "name": "CMP_0178 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 418
+  },
+  {
+    "company_id": "CMP_0179",
+    "name": "CMP_0179 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 197
+  },
+  {
+    "company_id": "CMP_0180",
+    "name": "CMP_0180 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 143
+  },
+  {
+    "company_id": "CMP_0181",
+    "name": "CMP_0181 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 413
+  },
+  {
+    "company_id": "CMP_0182",
+    "name": "CMP_0182 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 198
+  },
+  {
+    "company_id": "CMP_0183",
+    "name": "CMP_0183 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 161
+  },
+  {
+    "company_id": "CMP_0184",
+    "name": "CMP_0184 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 407
+  },
+  {
+    "company_id": "CMP_0185",
+    "name": "CMP_0185 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 361
+  },
+  {
+    "company_id": "CMP_0186",
+    "name": "CMP_0186 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 117
+  },
+  {
+    "company_id": "CMP_0187",
+    "name": "CMP_0187 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 194
+  },
+  {
+    "company_id": "CMP_0188",
+    "name": "CMP_0188 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 359
+  },
+  {
+    "company_id": "CMP_0189",
+    "name": "CMP_0189 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 101
+  },
+  {
+    "company_id": "CMP_0190",
+    "name": "CMP_0190 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 219
+  },
+  {
+    "company_id": "CMP_0191",
+    "name": "CMP_0191 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 356
+  },
+  {
+    "company_id": "CMP_0192",
+    "name": "CMP_0192 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 182
+  },
+  {
+    "company_id": "CMP_0193",
+    "name": "CMP_0193 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 415
+  },
+  {
+    "company_id": "CMP_0194",
+    "name": "CMP_0194 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 144
+  },
+  {
+    "company_id": "CMP_0195",
+    "name": "CMP_0195 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 356
+  },
+  {
+    "company_id": "CMP_0196",
+    "name": "CMP_0196 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 257
+  },
+  {
+    "company_id": "CMP_0197",
+    "name": "CMP_0197 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 139
+  },
+  {
+    "company_id": "CMP_0198",
+    "name": "CMP_0198 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 216
+  },
+  {
+    "company_id": "CMP_0199",
+    "name": "CMP_0199 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 149
+  },
+  {
+    "company_id": "CMP_0200",
+    "name": "CMP_0200 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 210
+  },
+  {
+    "company_id": "CMP_0201",
+    "name": "CMP_0201 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 163
+  },
+  {
+    "company_id": "CMP_0202",
+    "name": "CMP_0202 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 203
+  },
+  {
+    "company_id": "CMP_0203",
+    "name": "CMP_0203 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 117
+  },
+  {
+    "company_id": "CMP_0204",
+    "name": "CMP_0204 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 289
+  },
+  {
+    "company_id": "CMP_0205",
+    "name": "CMP_0205 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 403
+  },
+  {
+    "company_id": "CMP_0206",
+    "name": "CMP_0206 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 169
+  },
+  {
+    "company_id": "CMP_0207",
+    "name": "CMP_0207 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 214
+  },
+  {
+    "company_id": "CMP_0208",
+    "name": "CMP_0208 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 255
+  },
+  {
+    "company_id": "CMP_0209",
+    "name": "CMP_0209 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 337
+  },
+  {
+    "company_id": "CMP_0210",
+    "name": "CMP_0210 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 100
+  },
+  {
+    "company_id": "CMP_0211",
+    "name": "CMP_0211 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 311
+  },
+  {
+    "company_id": "CMP_0212",
+    "name": "CMP_0212 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 271
+  },
+  {
+    "company_id": "CMP_0213",
+    "name": "CMP_0213 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 132
+  },
+  {
+    "company_id": "CMP_0214",
+    "name": "CMP_0214 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 104
+  },
+  {
+    "company_id": "CMP_0215",
+    "name": "CMP_0215 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 114
+  },
+  {
+    "company_id": "CMP_0216",
+    "name": "CMP_0216 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 186
+  },
+  {
+    "company_id": "CMP_0217",
+    "name": "CMP_0217 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 302
+  },
+  {
+    "company_id": "CMP_0218",
+    "name": "CMP_0218 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 132
+  },
+  {
+    "company_id": "CMP_0219",
+    "name": "CMP_0219 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 371
+  },
+  {
+    "company_id": "CMP_0220",
+    "name": "CMP_0220 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 155
+  },
+  {
+    "company_id": "CMP_0221",
+    "name": "CMP_0221 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 264
+  },
+  {
+    "company_id": "CMP_0222",
+    "name": "CMP_0222 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 116
+  },
+  {
+    "company_id": "CMP_0223",
+    "name": "CMP_0223 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0224",
+    "name": "CMP_0224 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 103
+  },
+  {
+    "company_id": "CMP_0225",
+    "name": "CMP_0225 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0226",
+    "name": "CMP_0226 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 108
+  },
+  {
+    "company_id": "CMP_0227",
+    "name": "CMP_0227 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 255
+  },
+  {
+    "company_id": "CMP_0228",
+    "name": "CMP_0228 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 220
+  },
+  {
+    "company_id": "CMP_0229",
+    "name": "CMP_0229 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 200
+  },
+  {
+    "company_id": "CMP_0230",
+    "name": "CMP_0230 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 123
+  },
+  {
+    "company_id": "CMP_0231",
+    "name": "CMP_0231 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 128
+  },
+  {
+    "company_id": "CMP_0232",
+    "name": "CMP_0232 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 112
+  },
+  {
+    "company_id": "CMP_0233",
+    "name": "CMP_0233 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 176
+  },
+  {
+    "company_id": "CMP_0234",
+    "name": "CMP_0234 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 260
+  },
+  {
+    "company_id": "CMP_0235",
+    "name": "CMP_0235 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 259
+  },
+  {
+    "company_id": "CMP_0236",
+    "name": "CMP_0236 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 363
+  },
+  {
+    "company_id": "CMP_0237",
+    "name": "CMP_0237 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 325
+  },
+  {
+    "company_id": "CMP_0238",
+    "name": "CMP_0238 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 222
+  },
+  {
+    "company_id": "CMP_0239",
+    "name": "CMP_0239 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 256
+  },
+  {
+    "company_id": "CMP_0240",
+    "name": "CMP_0240 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 347
+  },
+  {
+    "company_id": "CMP_0241",
+    "name": "CMP_0241 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 373
+  },
+  {
+    "company_id": "CMP_0242",
+    "name": "CMP_0242 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 248
+  },
+  {
+    "company_id": "CMP_0243",
+    "name": "CMP_0243 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 269
+  },
+  {
+    "company_id": "CMP_0244",
+    "name": "CMP_0244 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 327
+  },
+  {
+    "company_id": "CMP_0245",
+    "name": "CMP_0245 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 118
+  },
+  {
+    "company_id": "CMP_0246",
+    "name": "CMP_0246 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 186
+  },
+  {
+    "company_id": "CMP_0247",
+    "name": "CMP_0247 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 365
+  },
+  {
+    "company_id": "CMP_0248",
+    "name": "CMP_0248 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 205
+  },
+  {
+    "company_id": "CMP_0249",
+    "name": "CMP_0249 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 103
+  },
+  {
+    "company_id": "CMP_0250",
+    "name": "CMP_0250 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0251",
+    "name": "CMP_0251 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 125
+  },
+  {
+    "company_id": "CMP_0252",
+    "name": "CMP_0252 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 107
+  },
+  {
+    "company_id": "CMP_0253",
+    "name": "CMP_0253 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 338
+  },
+  {
+    "company_id": "CMP_0254",
+    "name": "CMP_0254 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 417
+  },
+  {
+    "company_id": "CMP_0255",
+    "name": "CMP_0255 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 411
+  },
+  {
+    "company_id": "CMP_0256",
+    "name": "CMP_0256 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 130
+  },
+  {
+    "company_id": "CMP_0257",
+    "name": "CMP_0257 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 161
+  },
+  {
+    "company_id": "CMP_0258",
+    "name": "CMP_0258 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 127
+  },
+  {
+    "company_id": "CMP_0259",
+    "name": "CMP_0259 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 400
+  },
+  {
+    "company_id": "CMP_0260",
+    "name": "CMP_0260 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 135
+  },
+  {
+    "company_id": "CMP_0261",
+    "name": "CMP_0261 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 156
+  },
+  {
+    "company_id": "CMP_0262",
+    "name": "CMP_0262 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 305
+  },
+  {
+    "company_id": "CMP_0263",
+    "name": "CMP_0263 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 144
+  },
+  {
+    "company_id": "CMP_0264",
+    "name": "CMP_0264 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 387
+  },
+  {
+    "company_id": "CMP_0265",
+    "name": "CMP_0265 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 235
+  },
+  {
+    "company_id": "CMP_0266",
+    "name": "CMP_0266 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 203
+  },
+  {
+    "company_id": "CMP_0267",
+    "name": "CMP_0267 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 189
+  },
+  {
+    "company_id": "CMP_0268",
+    "name": "CMP_0268 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 187
+  },
+  {
+    "company_id": "CMP_0269",
+    "name": "CMP_0269 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 101
+  },
+  {
+    "company_id": "CMP_0270",
+    "name": "CMP_0270 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 277
+  },
+  {
+    "company_id": "CMP_0271",
+    "name": "CMP_0271 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 236
+  },
+  {
+    "company_id": "CMP_0272",
+    "name": "CMP_0272 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 195
+  },
+  {
+    "company_id": "CMP_0273",
+    "name": "CMP_0273 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 295
+  },
+  {
+    "company_id": "CMP_0274",
+    "name": "CMP_0274 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 329
+  },
+  {
+    "company_id": "CMP_0275",
+    "name": "CMP_0275 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 211
+  },
+  {
+    "company_id": "CMP_0276",
+    "name": "CMP_0276 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 263
+  },
+  {
+    "company_id": "CMP_0277",
+    "name": "CMP_0277 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 171
+  },
+  {
+    "company_id": "CMP_0278",
+    "name": "CMP_0278 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 296
+  },
+  {
+    "company_id": "CMP_0279",
+    "name": "CMP_0279 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 200
+  },
+  {
+    "company_id": "CMP_0280",
+    "name": "CMP_0280 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 172
+  },
+  {
+    "company_id": "CMP_0281",
+    "name": "CMP_0281 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 414
+  },
+  {
+    "company_id": "CMP_0282",
+    "name": "CMP_0282 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 117
+  },
+  {
+    "company_id": "CMP_0283",
+    "name": "CMP_0283 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 124
+  },
+  {
+    "company_id": "CMP_0284",
+    "name": "CMP_0284 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 210
+  },
+  {
+    "company_id": "CMP_0285",
+    "name": "CMP_0285 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 225
+  },
+  {
+    "company_id": "CMP_0286",
+    "name": "CMP_0286 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 406
+  },
+  {
+    "company_id": "CMP_0287",
+    "name": "CMP_0287 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 274
+  },
+  {
+    "company_id": "CMP_0288",
+    "name": "CMP_0288 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 115
+  },
+  {
+    "company_id": "CMP_0289",
+    "name": "CMP_0289 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 166
+  },
+  {
+    "company_id": "CMP_0290",
+    "name": "CMP_0290 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 381
+  },
+  {
+    "company_id": "CMP_0291",
+    "name": "CMP_0291 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 369
+  },
+  {
+    "company_id": "CMP_0292",
+    "name": "CMP_0292 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 237
+  },
+  {
+    "company_id": "CMP_0293",
+    "name": "CMP_0293 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 319
+  },
+  {
+    "company_id": "CMP_0294",
+    "name": "CMP_0294 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 166
+  },
+  {
+    "company_id": "CMP_0295",
+    "name": "CMP_0295 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 172
+  },
+  {
+    "company_id": "CMP_0296",
+    "name": "CMP_0296 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 383
+  },
+  {
+    "company_id": "CMP_0297",
+    "name": "CMP_0297 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 340
+  },
+  {
+    "company_id": "CMP_0298",
+    "name": "CMP_0298 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 112
+  },
+  {
+    "company_id": "CMP_0299",
+    "name": "CMP_0299 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 356
+  },
+  {
+    "company_id": "CMP_0300",
+    "name": "CMP_0300 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 101
+  },
+  {
+    "company_id": "CMP_0301",
+    "name": "CMP_0301 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 117
+  },
+  {
+    "company_id": "CMP_0302",
+    "name": "CMP_0302 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 136
+  },
+  {
+    "company_id": "CMP_0303",
+    "name": "CMP_0303 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 250
+  },
+  {
+    "company_id": "CMP_0304",
+    "name": "CMP_0304 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 179
+  },
+  {
+    "company_id": "CMP_0305",
+    "name": "CMP_0305 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 316
+  },
+  {
+    "company_id": "CMP_0306",
+    "name": "CMP_0306 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 343
+  },
+  {
+    "company_id": "CMP_0307",
+    "name": "CMP_0307 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 138
+  },
+  {
+    "company_id": "CMP_0308",
+    "name": "CMP_0308 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 353
+  },
+  {
+    "company_id": "CMP_0309",
+    "name": "CMP_0309 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 357
+  },
+  {
+    "company_id": "CMP_0310",
+    "name": "CMP_0310 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 191
+  },
+  {
+    "company_id": "CMP_0311",
+    "name": "CMP_0311 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 295
+  },
+  {
+    "company_id": "CMP_0312",
+    "name": "CMP_0312 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 113
+  },
+  {
+    "company_id": "CMP_0313",
+    "name": "CMP_0313 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 150
+  },
+  {
+    "company_id": "CMP_0314",
+    "name": "CMP_0314 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 170
+  },
+  {
+    "company_id": "CMP_0315",
+    "name": "CMP_0315 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 405
+  },
+  {
+    "company_id": "CMP_0316",
+    "name": "CMP_0316 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 163
+  },
+  {
+    "company_id": "CMP_0317",
+    "name": "CMP_0317 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 125
+  },
+  {
+    "company_id": "CMP_0318",
+    "name": "CMP_0318 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 182
+  },
+  {
+    "company_id": "CMP_0319",
+    "name": "CMP_0319 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 114
+  },
+  {
+    "company_id": "CMP_0320",
+    "name": "CMP_0320 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 267
+  },
+  {
+    "company_id": "CMP_0321",
+    "name": "CMP_0321 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 136
+  },
+  {
+    "company_id": "CMP_0322",
+    "name": "CMP_0322 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0323",
+    "name": "CMP_0323 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 395
+  },
+  {
+    "company_id": "CMP_0324",
+    "name": "CMP_0324 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 348
+  },
+  {
+    "company_id": "CMP_0325",
+    "name": "CMP_0325 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 185
+  },
+  {
+    "company_id": "CMP_0326",
+    "name": "CMP_0326 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 293
+  },
+  {
+    "company_id": "CMP_0327",
+    "name": "CMP_0327 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 168
+  },
+  {
+    "company_id": "CMP_0328",
+    "name": "CMP_0328 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 116
+  },
+  {
+    "company_id": "CMP_0329",
+    "name": "CMP_0329 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 313
+  },
+  {
+    "company_id": "CMP_0330",
+    "name": "CMP_0330 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 127
+  },
+  {
+    "company_id": "CMP_0331",
+    "name": "CMP_0331 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 249
+  },
+  {
+    "company_id": "CMP_0332",
+    "name": "CMP_0332 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 106
+  },
+  {
+    "company_id": "CMP_0333",
+    "name": "CMP_0333 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 147
+  },
+  {
+    "company_id": "CMP_0334",
+    "name": "CMP_0334 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 274
+  },
+  {
+    "company_id": "CMP_0335",
+    "name": "CMP_0335 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 279
+  },
+  {
+    "company_id": "CMP_0336",
+    "name": "CMP_0336 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 240
+  },
+  {
+    "company_id": "CMP_0337",
+    "name": "CMP_0337 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 387
+  },
+  {
+    "company_id": "CMP_0338",
+    "name": "CMP_0338 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 162
+  },
+  {
+    "company_id": "CMP_0339",
+    "name": "CMP_0339 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 145
+  },
+  {
+    "company_id": "CMP_0340",
+    "name": "CMP_0340 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 198
+  },
+  {
+    "company_id": "CMP_0341",
+    "name": "CMP_0341 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 361
+  },
+  {
+    "company_id": "CMP_0342",
+    "name": "CMP_0342 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 404
+  },
+  {
+    "company_id": "CMP_0343",
+    "name": "CMP_0343 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 144
+  },
+  {
+    "company_id": "CMP_0344",
+    "name": "CMP_0344 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 191
+  },
+  {
+    "company_id": "CMP_0345",
+    "name": "CMP_0345 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 171
+  },
+  {
+    "company_id": "CMP_0346",
+    "name": "CMP_0346 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 195
+  },
+  {
+    "company_id": "CMP_0347",
+    "name": "CMP_0347 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 145
+  },
+  {
+    "company_id": "CMP_0348",
+    "name": "CMP_0348 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 147
+  },
+  {
+    "company_id": "CMP_0349",
+    "name": "CMP_0349 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 412
+  },
+  {
+    "company_id": "CMP_0350",
+    "name": "CMP_0350 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 132
+  },
+  {
+    "company_id": "CMP_0351",
+    "name": "CMP_0351 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 127
+  },
+  {
+    "company_id": "CMP_0352",
+    "name": "CMP_0352 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 127
+  },
+  {
+    "company_id": "CMP_0353",
+    "name": "CMP_0353 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 379
+  },
+  {
+    "company_id": "CMP_0354",
+    "name": "CMP_0354 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 139
+  },
+  {
+    "company_id": "CMP_0355",
+    "name": "CMP_0355 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 119
+  },
+  {
+    "company_id": "CMP_0356",
+    "name": "CMP_0356 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 107
+  },
+  {
+    "company_id": "CMP_0357",
+    "name": "CMP_0357 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 140
+  },
+  {
+    "company_id": "CMP_0358",
+    "name": "CMP_0358 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 147
+  },
+  {
+    "company_id": "CMP_0359",
+    "name": "CMP_0359 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 175
+  },
+  {
+    "company_id": "CMP_0360",
+    "name": "CMP_0360 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 198
+  },
+  {
+    "company_id": "CMP_0361",
+    "name": "CMP_0361 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 111
+  },
+  {
+    "company_id": "CMP_0362",
+    "name": "CMP_0362 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 230
+  },
+  {
+    "company_id": "CMP_0363",
+    "name": "CMP_0363 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 113
+  },
+  {
+    "company_id": "CMP_0364",
+    "name": "CMP_0364 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 372
+  },
+  {
+    "company_id": "CMP_0365",
+    "name": "CMP_0365 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 126
+  },
+  {
+    "company_id": "CMP_0366",
+    "name": "CMP_0366 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 138
+  },
+  {
+    "company_id": "CMP_0367",
+    "name": "CMP_0367 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 173
+  },
+  {
+    "company_id": "CMP_0368",
+    "name": "CMP_0368 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 229
+  },
+  {
+    "company_id": "CMP_0369",
+    "name": "CMP_0369 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 145
+  },
+  {
+    "company_id": "CMP_0370",
+    "name": "CMP_0370 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 146
+  },
+  {
+    "company_id": "CMP_0371",
+    "name": "CMP_0371 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 104
+  },
+  {
+    "company_id": "CMP_0372",
+    "name": "CMP_0372 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 143
+  },
+  {
+    "company_id": "CMP_0373",
+    "name": "CMP_0373 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 274
+  },
+  {
+    "company_id": "CMP_0374",
+    "name": "CMP_0374 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 360
+  },
+  {
+    "company_id": "CMP_0375",
+    "name": "CMP_0375 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 403
+  },
+  {
+    "company_id": "CMP_0376",
+    "name": "CMP_0376 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 182
+  },
+  {
+    "company_id": "CMP_0377",
+    "name": "CMP_0377 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 395
+  },
+  {
+    "company_id": "CMP_0378",
+    "name": "CMP_0378 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 377
+  },
+  {
+    "company_id": "CMP_0379",
+    "name": "CMP_0379 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 143
+  },
+  {
+    "company_id": "CMP_0380",
+    "name": "CMP_0380 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 253
+  },
+  {
+    "company_id": "CMP_0381",
+    "name": "CMP_0381 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 237
+  },
+  {
+    "company_id": "CMP_0382",
+    "name": "CMP_0382 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 382
+  },
+  {
+    "company_id": "CMP_0383",
+    "name": "CMP_0383 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 384
+  },
+  {
+    "company_id": "CMP_0384",
+    "name": "CMP_0384 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 410
+  },
+  {
+    "company_id": "CMP_0385",
+    "name": "CMP_0385 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 224
+  },
+  {
+    "company_id": "CMP_0386",
+    "name": "CMP_0386 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0387",
+    "name": "CMP_0387 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 129
+  },
+  {
+    "company_id": "CMP_0388",
+    "name": "CMP_0388 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 338
+  },
+  {
+    "company_id": "CMP_0389",
+    "name": "CMP_0389 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0390",
+    "name": "CMP_0390 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0391",
+    "name": "CMP_0391 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 129
+  },
+  {
+    "company_id": "CMP_0392",
+    "name": "CMP_0392 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 100
+  },
+  {
+    "company_id": "CMP_0393",
+    "name": "CMP_0393 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 205
+  },
+  {
+    "company_id": "CMP_0394",
+    "name": "CMP_0394 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 114
+  },
+  {
+    "company_id": "CMP_0395",
+    "name": "CMP_0395 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 109
+  },
+  {
+    "company_id": "CMP_0396",
+    "name": "CMP_0396 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 112
+  },
+  {
+    "company_id": "CMP_0397",
+    "name": "CMP_0397 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 128
+  },
+  {
+    "company_id": "CMP_0398",
+    "name": "CMP_0398 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 311
+  },
+  {
+    "company_id": "CMP_0399",
+    "name": "CMP_0399 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 188
+  },
+  {
+    "company_id": "CMP_0400",
+    "name": "CMP_0400 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 118
+  },
+  {
+    "company_id": "CMP_0401",
+    "name": "CMP_0401 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 364
+  },
+  {
+    "company_id": "CMP_0402",
+    "name": "CMP_0402 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 198
+  },
+  {
+    "company_id": "CMP_0403",
+    "name": "CMP_0403 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 118
+  },
+  {
+    "company_id": "CMP_0404",
+    "name": "CMP_0404 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 139
+  },
+  {
+    "company_id": "CMP_0405",
+    "name": "CMP_0405 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 148
+  },
+  {
+    "company_id": "CMP_0406",
+    "name": "CMP_0406 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0407",
+    "name": "CMP_0407 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 107
+  },
+  {
+    "company_id": "CMP_0408",
+    "name": "CMP_0408 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 266
+  },
+  {
+    "company_id": "CMP_0409",
+    "name": "CMP_0409 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 272
+  },
+  {
+    "company_id": "CMP_0410",
+    "name": "CMP_0410 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 319
+  },
+  {
+    "company_id": "CMP_0411",
+    "name": "CMP_0411 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 131
+  },
+  {
+    "company_id": "CMP_0412",
+    "name": "CMP_0412 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 308
+  },
+  {
+    "company_id": "CMP_0413",
+    "name": "CMP_0413 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 104
+  },
+  {
+    "company_id": "CMP_0414",
+    "name": "CMP_0414 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 361
+  },
+  {
+    "company_id": "CMP_0415",
+    "name": "CMP_0415 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 407
+  },
+  {
+    "company_id": "CMP_0416",
+    "name": "CMP_0416 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 197
+  },
+  {
+    "company_id": "CMP_0417",
+    "name": "CMP_0417 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 413
+  },
+  {
+    "company_id": "CMP_0418",
+    "name": "CMP_0418 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 149
+  },
+  {
+    "company_id": "CMP_0419",
+    "name": "CMP_0419 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 121
+  },
+  {
+    "company_id": "CMP_0420",
+    "name": "CMP_0420 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 120
+  },
+  {
+    "company_id": "CMP_0421",
+    "name": "CMP_0421 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 365
+  },
+  {
+    "company_id": "CMP_0422",
+    "name": "CMP_0422 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0423",
+    "name": "CMP_0423 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 191
+  },
+  {
+    "company_id": "CMP_0424",
+    "name": "CMP_0424 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 175
+  },
+  {
+    "company_id": "CMP_0425",
+    "name": "CMP_0425 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 310
+  },
+  {
+    "company_id": "CMP_0426",
+    "name": "CMP_0426 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 420
+  },
+  {
+    "company_id": "CMP_0427",
+    "name": "CMP_0427 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 209
+  },
+  {
+    "company_id": "CMP_0428",
+    "name": "CMP_0428 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 346
+  },
+  {
+    "company_id": "CMP_0429",
+    "name": "CMP_0429 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 328
+  },
+  {
+    "company_id": "CMP_0430",
+    "name": "CMP_0430 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 323
+  },
+  {
+    "company_id": "CMP_0431",
+    "name": "CMP_0431 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 141
+  },
+  {
+    "company_id": "CMP_0432",
+    "name": "CMP_0432 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 236
+  },
+  {
+    "company_id": "CMP_0433",
+    "name": "CMP_0433 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 142
+  },
+  {
+    "company_id": "CMP_0434",
+    "name": "CMP_0434 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 306
+  },
+  {
+    "company_id": "CMP_0435",
+    "name": "CMP_0435 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 223
+  },
+  {
+    "company_id": "CMP_0436",
+    "name": "CMP_0436 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 130
+  },
+  {
+    "company_id": "CMP_0437",
+    "name": "CMP_0437 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 166
+  },
+  {
+    "company_id": "CMP_0438",
+    "name": "CMP_0438 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 219
+  },
+  {
+    "company_id": "CMP_0439",
+    "name": "CMP_0439 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 336
+  },
+  {
+    "company_id": "CMP_0440",
+    "name": "CMP_0440 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0441",
+    "name": "CMP_0441 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 127
+  },
+  {
+    "company_id": "CMP_0442",
+    "name": "CMP_0442 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0443",
+    "name": "CMP_0443 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 234
+  },
+  {
+    "company_id": "CMP_0444",
+    "name": "CMP_0444 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 164
+  },
+  {
+    "company_id": "CMP_0445",
+    "name": "CMP_0445 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 331
+  },
+  {
+    "company_id": "CMP_0446",
+    "name": "CMP_0446 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 414
+  },
+  {
+    "company_id": "CMP_0447",
+    "name": "CMP_0447 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 273
+  },
+  {
+    "company_id": "CMP_0448",
+    "name": "CMP_0448 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 231
+  },
+  {
+    "company_id": "CMP_0449",
+    "name": "CMP_0449 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 172
+  },
+  {
+    "company_id": "CMP_0450",
+    "name": "CMP_0450 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 162
+  },
+  {
+    "company_id": "CMP_0451",
+    "name": "CMP_0451 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 417
+  },
+  {
+    "company_id": "CMP_0452",
+    "name": "CMP_0452 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 277
+  },
+  {
+    "company_id": "CMP_0453",
+    "name": "CMP_0453 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 338
+  },
+  {
+    "company_id": "CMP_0454",
+    "name": "CMP_0454 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 203
+  },
+  {
+    "company_id": "CMP_0455",
+    "name": "CMP_0455 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 112
+  },
+  {
+    "company_id": "CMP_0456",
+    "name": "CMP_0456 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 103
+  },
+  {
+    "company_id": "CMP_0457",
+    "name": "CMP_0457 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 229
+  },
+  {
+    "company_id": "CMP_0458",
+    "name": "CMP_0458 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 133
+  },
+  {
+    "company_id": "CMP_0459",
+    "name": "CMP_0459 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 131
+  },
+  {
+    "company_id": "CMP_0460",
+    "name": "CMP_0460 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 265
+  },
+  {
+    "company_id": "CMP_0461",
+    "name": "CMP_0461 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 241
+  },
+  {
+    "company_id": "CMP_0462",
+    "name": "CMP_0462 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "growth",
+    "employee_count": 185
+  },
+  {
+    "company_id": "CMP_0463",
+    "name": "CMP_0463 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 123
+  },
+  {
+    "company_id": "CMP_0464",
+    "name": "CMP_0464 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 247
+  },
+  {
+    "company_id": "CMP_0465",
+    "name": "CMP_0465 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 144
+  },
+  {
+    "company_id": "CMP_0466",
+    "name": "CMP_0466 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 270
+  },
+  {
+    "company_id": "CMP_0467",
+    "name": "CMP_0467 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 151
+  },
+  {
+    "company_id": "CMP_0468",
+    "name": "CMP_0468 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 195
+  },
+  {
+    "company_id": "CMP_0469",
+    "name": "CMP_0469 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 372
+  },
+  {
+    "company_id": "CMP_0470",
+    "name": "CMP_0470 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "enterprise",
+    "employee_count": 358
+  },
+  {
+    "company_id": "CMP_0471",
+    "name": "CMP_0471 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "growth",
+    "employee_count": 152
+  },
+  {
+    "company_id": "CMP_0472",
+    "name": "CMP_0472 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 344
+  },
+  {
+    "company_id": "CMP_0473",
+    "name": "CMP_0473 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 246
+  },
+  {
+    "company_id": "CMP_0474",
+    "name": "CMP_0474 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 396
+  },
+  {
+    "company_id": "CMP_0475",
+    "name": "CMP_0475 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 238
+  },
+  {
+    "company_id": "CMP_0476",
+    "name": "CMP_0476 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 321
+  },
+  {
+    "company_id": "CMP_0477",
+    "name": "CMP_0477 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 132
+  },
+  {
+    "company_id": "CMP_0478",
+    "name": "CMP_0478 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 331
+  },
+  {
+    "company_id": "CMP_0479",
+    "name": "CMP_0479 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 157
+  },
+  {
+    "company_id": "CMP_0480",
+    "name": "CMP_0480 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "startup",
+    "employee_count": 108
+  },
+  {
+    "company_id": "CMP_0481",
+    "name": "CMP_0481 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 338
+  },
+  {
+    "company_id": "CMP_0482",
+    "name": "CMP_0482 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 292
+  },
+  {
+    "company_id": "CMP_0483",
+    "name": "CMP_0483 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "enterprise",
+    "employee_count": 355
+  },
+  {
+    "company_id": "CMP_0484",
+    "name": "CMP_0484 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 149
+  },
+  {
+    "company_id": "CMP_0485",
+    "name": "CMP_0485 B2B Labs",
+    "industry": "B2B SaaS",
+    "archetype": "growth",
+    "employee_count": 250
+  },
+  {
+    "company_id": "CMP_0486",
+    "name": "CMP_0486 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 176
+  },
+  {
+    "company_id": "CMP_0487",
+    "name": "CMP_0487 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "enterprise",
+    "employee_count": 293
+  },
+  {
+    "company_id": "CMP_0488",
+    "name": "CMP_0488 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "growth",
+    "employee_count": 172
+  },
+  {
+    "company_id": "CMP_0489",
+    "name": "CMP_0489 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "enterprise",
+    "employee_count": 395
+  },
+  {
+    "company_id": "CMP_0490",
+    "name": "CMP_0490 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "enterprise",
+    "employee_count": 318
+  },
+  {
+    "company_id": "CMP_0491",
+    "name": "CMP_0491 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 102
+  },
+  {
+    "company_id": "CMP_0492",
+    "name": "CMP_0492 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "growth",
+    "employee_count": 253
+  },
+  {
+    "company_id": "CMP_0493",
+    "name": "CMP_0493 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 167
+  },
+  {
+    "company_id": "CMP_0494",
+    "name": "CMP_0494 FinTech Labs",
+    "industry": "FinTech",
+    "archetype": "startup",
+    "employee_count": 104
+  },
+  {
+    "company_id": "CMP_0495",
+    "name": "CMP_0495 Cloud Labs",
+    "industry": "Cloud Infrastructure",
+    "archetype": "startup",
+    "employee_count": 128
+  },
+  {
+    "company_id": "CMP_0496",
+    "name": "CMP_0496 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "growth",
+    "employee_count": 192
+  },
+  {
+    "company_id": "CMP_0497",
+    "name": "CMP_0497 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "startup",
+    "employee_count": 110
+  },
+  {
+    "company_id": "CMP_0498",
+    "name": "CMP_0498 E-Commerce Labs",
+    "industry": "E-Commerce & Logistics",
+    "archetype": "startup",
+    "employee_count": 134
+  },
+  {
+    "company_id": "CMP_0499",
+    "name": "CMP_0499 HealthTech Labs",
+    "industry": "HealthTech",
+    "archetype": "enterprise",
+    "employee_count": 361
+  },
+  {
+    "company_id": "CMP_0500",
+    "name": "CMP_0500 Enterprise Labs",
+    "industry": "Enterprise AI",
+    "archetype": "startup",
+    "employee_count": 110
+  }
+]

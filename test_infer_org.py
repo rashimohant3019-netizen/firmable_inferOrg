@@ -115,5 +115,34 @@ class SpecializationInferenceTests(unittest.TestCase):
         self.assertEqual(summary["fn"], 1)  # the deliberately missed true IC parent
 
 
+class EvaluationProtocolTests(unittest.TestCase):
+    def test_company_splits_are_disjoint_and_complete(self):
+        from evaluate import company_splits
+        ids = [f"c{i:03d}" for i in range(500)]
+        splits = company_splits(ids)
+        self.assertEqual(len(splits["train"]), 300)
+        self.assertEqual(len(splits["validation"]), 100)
+        self.assertEqual(len(splits["test"]), 100)
+        self.assertFalse(set(splits["train"]) & set(splits["validation"]))
+        self.assertFalse(set(splits["train"]) & set(splits["test"]))
+        self.assertFalse(set(splits["validation"]) & set(splits["test"]))
+        self.assertEqual(set().union(*map(set, splits.values())), set(ids))
+
+    def test_exact_parent_metric_penalizes_wrong_parent(self):
+        from evaluate import score_partition
+        rows = [{"employee_id": "ceo", "company_id": "c", "raw_title": "Chief Executive Officer", "department": "Executive"},
+                {"employee_id": "vp", "company_id": "c", "raw_title": "VP of Engineering", "department": "Engineering"},
+                {"employee_id": "mgr", "company_id": "c", "raw_title": "Engineering Manager", "department": "Engineering"},
+                {"employee_id": "ic", "company_id": "c", "raw_title": "Software Engineer", "department": "Engineering"}]
+        truth = {"ceo": {"true_manager_id": "", "true_function": "Executive", "true_seniority": "5", "is_ambiguous": "false"},
+                 "vp": {"true_manager_id": "ceo", "true_function": "Engineering", "true_seniority": "4", "is_ambiguous": "false"},
+                 "mgr": {"true_manager_id": "vp", "true_function": "Engineering", "true_seniority": "2", "is_ambiguous": "false"},
+                 "ic": {"true_manager_id": "mgr", "true_function": "Engineering", "true_seniority": "1", "is_ambiguous": "false"}}
+        result = score_partition(["c"], {"c": rows}, {"c": truth}, {"c": {"archetype": "growth"}}, "strict")
+        self.assertEqual(result["micro"]["tp"], 3)
+        self.assertEqual(result["exact_parent_accuracy_assigned"], result["micro"]["precision"])
+        self.assertEqual(result["graph_integrity"]["cycles"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
