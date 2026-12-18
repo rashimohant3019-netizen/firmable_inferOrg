@@ -582,15 +582,15 @@ HTML_PAGE = """<!DOCTYPE html>
       const candidates = (n.candidate_details || []).map((d, i) => {
         const c = currentData.employees_by_id[d.employee_id];
         return `${i + 1}. ${c?.full_name || d.employee_id}: ${Number(d.score).toFixed(3)} — ${d.reasons}`;
-      }).join("\n");
+      }).join("\\n");
       const summary = [
         `Company: ${currentData.company.name} (${currentData.company.company_id})`,
         `Employee: ${n.full_name} — ${n.raw_title}`,
         `Mode: ${currentMode}`, `Status: ${n.status}`,
         `Predicted manager: ${manager ? manager.full_name : "None"}`,
         `Evidence index: ${n.confidence}`, `Reason: ${n.reason}`,
-        `Candidate audit:\n${candidates || "No eligible candidates"}`
-      ].join("\n");
+        `Candidate audit:\\n${candidates || "No eligible candidates"}`
+      ].join("\\n");
       try { await navigator.clipboard.writeText(summary); }
       catch (err) { window.prompt("Copy decision summary", summary); }
     }
@@ -665,7 +665,7 @@ HTML_PAGE = """<!DOCTYPE html>
       if (!currentData) return;
       const headers = ["company_id","employee_id","full_name","raw_title","function","reason","top_score","score_margin","candidate_ids"];
       const rows = (currentData.unresolved || []).map(e => [currentData.company.company_id,e.employee_id,e.full_name,e.raw_title,e.inferred_function,e.reason,e.top_score,e.score_margin,(e.candidate_ids||[]).join("|")].map(csvEscape).join(","));
-      const blob = new Blob([[headers.join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8;"});
+      const blob = new Blob([[headers.join(","),...rows].join("\\n")],{type:"text/csv;charset=utf-8;"});
       const url = URL.createObjectURL(blob); const a = document.createElement("a");
       a.href=url; a.download=`${currentData.company.company_id}_${currentMode}_human_review_queue.csv`; a.click(); URL.revokeObjectURL(url);
     }
