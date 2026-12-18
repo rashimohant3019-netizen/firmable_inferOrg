@@ -27,9 +27,6 @@ def load_dataset() -> tuple[list[dict], dict, dict[str, str]]:
 
 
 COMPANIES, MODES_SUMMARY, COMPANY_FILES = load_dataset()
-EVALUATION_REPORT_PATH = DATA_DIR / "evaluation_report.json"
-EVALUATION_REPORT = (json.loads(EVALUATION_REPORT_PATH.read_text(encoding="utf-8"))
-                     if EVALUATION_REPORT_PATH.exists() else {})
 COMPANIES_BY_ID = {c["company_id"]: c for c in COMPANIES}
 
 
@@ -290,6 +287,21 @@ HTML_PAGE = """<!DOCTYPE html>
     .coverage-note {margin:0 24px 4px; padding:10px 13px; border:1px solid #f3d28b; border-radius:10px; background:#fff9eb; color:#80520b; font-size:12px;}
     .empty-state {padding:22px 14px; text-align:center; color:var(--muted); font-size:12.5px; border:1px dashed var(--border); border-radius:10px;}
     .section-subtitle {font-size:11px;color:var(--muted);font-weight:500;}
+    .signal-list {display:flex;flex-direction:column;gap:8px;}
+    .signal-item {border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:#fff;font-size:12px;line-height:1.45;}
+    .signal-item strong {display:block;margin-bottom:2px;}
+    .candidate-list {display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+    .candidate-card {border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:#fff;}
+    .candidate-head {display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:650;}
+    .score-track {height:6px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:7px 0;}
+    .score-fill {height:100%;background:var(--accent);border-radius:99px;}
+    .candidate-reasons {font-size:11px;color:var(--muted);line-height:1.45;}
+    .mini-btn {border:1px solid var(--border);background:#fff;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer;}
+    .mini-btn:hover {border-color:var(--accent);color:var(--accent);}
+    .quality-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+    .quality-cell {background:var(--surface-subtle);border-radius:8px;padding:8px;}
+    .quality-cell strong {display:block;font-size:16px;}
+    .quality-cell span {font-size:10.5px;color:var(--muted);}
     @media(max-width:1100px){.metrics-bar{grid-template-columns:repeat(3,minmax(0,1fr));}.layout{grid-template-columns:minmax(0,1.2fr) minmax(310px,1fr);}}
     @media(max-width:820px){header{position:static}.layout{grid-template-columns:1fr}.inspector-box{position:static}.metrics-bar{grid-template-columns:repeat(2,minmax(0,1fr));}.controls{width:100%}.controls>*{flex:1 1 145px}#companySelect{min-width:100%}.workspace-banner{margin-left:12px;margin-right:12px}}
     @media(max-width:480px){.metrics-bar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px}.metric-value{font-size:19px}.layout{padding:12px}.card{padding:13px}.node-row{align-items:flex-start;flex-direction:column}.badges{justify-content:flex-start}.children{margin-left:10px;padding-left:8px}.kv{grid-template-columns:1fr;gap:2px}.kv .k{font-weight:650;margin-top:6px}}
@@ -356,11 +368,27 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="card">
+        <h2><span>Decision Audit</span><span class="h2-meta">Top candidate evidence</span></h2>
+        <div id="decisionAudit" class="reason-text">Select an employee to compare eligible manager candidates.</div>
+      </div>
+
+      <div class="card">
+        <h2><span>Org-design Signals</span><span class="h2-meta">Heuristics · review prompts</span></h2>
+        <div id="orgSignals" class="signal-list">Loading signals...</div>
+      </div>
+
+      <div class="card">
+        <h2><span>Input Data Quality</span><span class="h2-meta">Synthetic generator profile</span></h2>
+        <div id="dataQuality" class="reason-text">Loading data-quality profile...</div>
+      </div>
+
+      <div class="card">
         <h2>
           <span>Unresolved / Abstained (<span id="unresolvedCount">0</span>)</span>
           <span class="h2-meta" id="unresolvedCompanyTag"></span>
         </h2>
         <div class="unresolved-toolbar">
+          <button class="mini-btn" onclick="exportReviewQueue()">Export human-review queue</button>
           <input id="unresolvedSearch" type="text" placeholder="Search unresolved employees..." aria-label="Search unresolved employees" />
           <select id="reasonFilter" aria-label="Filter abstention reason"><option value="all">All reasons</option><option value="low_confidence">Low confidence</option><option value="peer_manager_tie">Peer manager tie</option><option value="no_candidate">No eligible candidate</option><option value="other">Other</option></select>
         </div>
@@ -513,6 +541,20 @@ HTML_PAGE = """<!DOCTYPE html>
         return c ? `${c.full_name} (${c.raw_title})` : cid;
       });
 
+      const details = n.candidate_details || [];
+      document.getElementById("decisionAudit").innerHTML = details.length ? `
+        <div class="section-subtitle">Scores are evidence indices, not probabilities. Only eligible candidates are shown.</div>
+        <div class="candidate-list">${details.map((d, idx) => {
+          const c = currentData.employees_by_id[d.employee_id];
+          const score = Math.max(0, Math.min(1, Number(d.score || 0)));
+          return `<div class="candidate-card">
+            <div class="candidate-head"><span>${idx + 1}. ${escapeHtml(c ? c.full_name : d.employee_id)}</span><span>${Math.round(score * 100)} / 100</span></div>
+            <div class="node-title">${escapeHtml(c ? c.raw_title : "Candidate")}</div>
+            <div class="score-track"><div class="score-fill" style="width:${Math.round(score * 100)}%"></div></div>
+            <div class="candidate-reasons">${escapeHtml(String(d.reasons || "").replaceAll("+", " · "))}</div>
+          </div>`;
+        }).join("")}</div>` : `<div class="empty-state">No eligible manager candidates were retained for this employee.</div>`;
+
       document.getElementById("inspectorCompanyTag").textContent = currentData.company.company_id;
       document.getElementById("inspectorBody").innerHTML = `
         <div class="kv">
@@ -526,8 +568,31 @@ HTML_PAGE = """<!DOCTYPE html>
           <div class="k">Confidence</div><div>${Math.round((n.confidence || 0) * 100)}%</div>
           <div class="k">Rationale</div><div>${escapeHtml(n.reason)}</div>
           <div class="k">Top Candidates</div><div>${candNames.length ? candNames.map(escapeHtml).join("<br/>") : "—"}</div>
+          <div class="k">Score margin</div><div>${n.score_margin == null ? "—" : Number(n.score_margin).toFixed(3)}</div>
         </div>
+        <button class="mini-btn" onclick="copyDecisionSummary('${escapeHtml(n.employee_id)}')">Copy decision summary</button>
+        <div class="section-subtitle" style="margin-top:7px">Confidence is an evidence-strength index, not a calibrated probability.</div>
       `;
+    }
+
+    async function copyDecisionSummary(empId) {
+      const n = currentData?.employees_by_id?.[empId];
+      if (!n) return;
+      const manager = n.pred_manager_id ? currentData.employees_by_id[n.pred_manager_id] : null;
+      const candidates = (n.candidate_details || []).map((d, i) => {
+        const c = currentData.employees_by_id[d.employee_id];
+        return `${i + 1}. ${c?.full_name || d.employee_id}: ${Number(d.score).toFixed(3)} — ${d.reasons}`;
+      }).join("\n");
+      const summary = [
+        `Company: ${currentData.company.name} (${currentData.company.company_id})`,
+        `Employee: ${n.full_name} — ${n.raw_title}`,
+        `Mode: ${currentMode}`, `Status: ${n.status}`,
+        `Predicted manager: ${manager ? manager.full_name : "None"}`,
+        `Evidence index: ${n.confidence}`, `Reason: ${n.reason}`,
+        `Candidate audit:\n${candidates || "No eligible candidates"}`
+      ].join("\n");
+      try { await navigator.clipboard.writeText(summary); }
+      catch (err) { window.prompt("Copy decision summary", summary); }
     }
 
 
@@ -559,6 +624,52 @@ HTML_PAGE = """<!DOCTYPE html>
       });
     }
 
+    function renderOrgSignals() {
+      if (!currentData) return;
+      const employees = Object.values(currentData.employees_by_id || {});
+      const directReports = new Map();
+      const functionStats = new Map();
+      for (const e of employees) {
+        if (e.pred_manager_id) directReports.set(e.pred_manager_id, (directReports.get(e.pred_manager_id) || 0) + 1);
+        const fn = e.inferred_function || "Unknown";
+        const stat = functionStats.get(fn) || { total: 0, unresolved: 0 };
+        stat.total += 1; if (e.status === "abstained") stat.unresolved += 1;
+        functionStats.set(fn, stat);
+      }
+      const leaders = employees.filter(e => Number(e.inferred_seniority) >= 2);
+      const overloaded = leaders.map(e => ({ ...e, reports: directReports.get(e.employee_id) || 0 }))
+        .filter(e => e.reports >= 12).sort((a,b) => b.reports-a.reports).slice(0,3);
+      const highReview = [...functionStats.entries()].map(([fn,s]) => ({fn,...s,rate:s.total?s.unresolved/s.total:0}))
+        .filter(x => x.total >= 8 && x.rate >= 0.20).sort((a,b)=>b.rate-a.rate).slice(0,3);
+      const zeroReportLeaders = leaders.filter(e => !directReports.get(e.employee_id)).length;
+      const signals = [];
+      if (overloaded.length) overloaded.forEach(e => signals.push(`<div class="signal-item"><strong>Potential span-of-control review</strong>${escapeHtml(e.full_name)} has ${e.reports} inferred direct reports. This is a configurable heuristic, not proof of an issue.</div>`));
+      if (highReview.length) highReview.forEach(x => signals.push(`<div class="signal-item"><strong>Human review opportunity · ${escapeHtml(x.fn)}</strong>${x.unresolved} of ${x.total} employees are unresolved (${Math.round(x.rate*100)}%). Review missing or ambiguous title and team signals.</div>`));
+      if (zeroReportLeaders) signals.push(`<div class="signal-item"><strong>Leadership roles without inferred reports</strong>${zeroReportLeaders} manager/director-level profiles have no accepted direct reports in this view. Could reflect incomplete data or an individual-contributor title.</div>`);
+      if (!signals.length) signals.push(`<div class="signal-item"><strong>No prominent review signals</strong>No span or unresolved-rate heuristics crossed the current thresholds.</div>`);
+      document.getElementById("orgSignals").innerHTML = signals.join("");
+
+      const q = currentData.company.data_quality;
+      document.getElementById("dataQuality").innerHTML = q ? `
+        <div class="section-subtitle" style="margin-bottom:8px">Known synthetic input perturbations. These counts describe generated source data, not inferred errors.</div>
+        <div class="quality-grid">
+          <div class="quality-cell"><strong>${q.title_changed_pct}%</strong><span>Titles changed</span></div>
+          <div class="quality-cell"><strong>${q.department_missing_pct}%</strong><span>Department missing</span></div>
+          <div class="quality-cell"><strong>${q.department_misclassified_pct}%</strong><span>Department misclassified</span></div>
+          <div class="quality-cell"><strong>${q.location_missing_pct}%</strong><span>Location missing</span></div>
+          <div class="quality-cell"><strong>${q.tenure_missing_pct}%</strong><span>Tenure missing</span></div>
+        </div>` : `<div class="empty-state">Regenerate the dataset with the updated generator to display its quality profile.</div>`;
+    }
+
+    function exportReviewQueue() {
+      if (!currentData) return;
+      const headers = ["company_id","employee_id","full_name","raw_title","function","reason","top_score","score_margin","candidate_ids"];
+      const rows = (currentData.unresolved || []).map(e => [currentData.company.company_id,e.employee_id,e.full_name,e.raw_title,e.inferred_function,e.reason,e.top_score,e.score_margin,(e.candidate_ids||[]).join("|")].map(csvEscape).join(","));
+      const blob = new Blob([[headers.join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href=url; a.download=`${currentData.company.company_id}_${currentMode}_human_review_queue.csv`; a.click(); URL.revokeObjectURL(url);
+    }
+
     async function loadOrg() {
       const cid = document.getElementById("companySelect").value;
       const dept = document.getElementById("deptFilter").value;
@@ -568,6 +679,7 @@ HTML_PAGE = """<!DOCTYPE html>
       const url = `/api/companies/${encodeURIComponent(cid)}/org?mode=${encodeURIComponent(currentMode)}&department=${encodeURIComponent(dept)}&search=${encodeURIComponent(search)}`;
       const res = await fetch(url);
       currentData = await res.json();
+      renderOrgSignals();
 
       const ms = currentData.mode_summary || {};
       const comp = currentData.company;
@@ -671,6 +783,9 @@ def build_org_payload(company_id: str, mode: str, department: str, search: str) 
             "status": m_info.get("status", "abstained"),
             "reason": m_info.get("reason", ""),
             "candidate_ids": m_info.get("candidate_ids", []),
+            "candidate_details": m_info.get("candidate_details", []),
+            "top_score": m_info.get("top_score", 0.0),
+            "score_margin": m_info.get("score_margin", 0.0),
         }
         by_id[node["employee_id"]] = node
         if mgr_id:
@@ -741,20 +856,8 @@ class OrgHandler(BaseHTTPRequestHandler):
             self._send_html(HTML_PAGE)
             return
 
-        if path == "/health":
-            self._send_json({"status": "ok", "company_count": len(COMPANIES)})
-            return
-
         if path == "/api/meta":
-            self._send_json({"company_count": len(COMPANIES), "modes_summary": MODES_SUMMARY,
-                             "evaluation_available": bool(EVALUATION_REPORT)})
-            return
-
-        if path == "/api/evaluation":
-            if not EVALUATION_REPORT:
-                self._send_json({"detail": "Evaluation report not found. Run python evaluate.py --data-dir data."}, status_code=404)
-                return
-            self._send_json(EVALUATION_REPORT)
+            self._send_json({"company_count": len(COMPANIES), "modes_summary": MODES_SUMMARY})
             return
 
         if path == "/api/companies":

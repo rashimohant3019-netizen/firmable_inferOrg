@@ -357,7 +357,14 @@ def main(num_companies: int = 500, out_dir: str = "data", seed: int = SEED) -> N
 
     for i in range(1, num_companies + 1):
         meta, nodes = generate_company(i, rng)
-        companies.append(meta)
+        quality = {
+            "employees": len(nodes),
+            "title_changed": 0,
+            "department_missing": 0,
+            "department_misclassified": 0,
+            "location_missing": 0,
+            "tenure_missing": 0,
+        }
 
         for n in nodes:
             truth_rows.append(n)
@@ -367,12 +374,21 @@ def main(num_companies: int = 500, out_dir: str = "data", seed: int = SEED) -> N
                 else corrupt_title(n["true_title"], rng)
             )
             dept = "" if rng.random() < 0.20 else n["true_function"]
+            if raw_title != n["true_title"]:
+                quality["title_changed"] += 1
+            if not dept:
+                quality["department_missing"] += 1
             # A small, labeled-by-ground-truth share of directory records has
             # stale/misclassified departments, missing locations or tenure.
             if dept and rng.random() < 0.035:
                 dept = rng.choice([fn[0] for fn in FUNCTIONS if fn[0] != n["true_function"]])
+                quality["department_misclassified"] += 1
             location = "" if rng.random() < 0.07 else n["location"]
             tenure = "" if rng.random() < 0.06 else n["tenure_months"]
+            if not location:
+                quality["location_missing"] += 1
+            if tenure == "":
+                quality["tenure_missing"] += 1
             noisy_rows.append({
                 "employee_id": n["employee_id"],
                 "company_id": n["company_id"],
@@ -382,6 +398,16 @@ def main(num_companies: int = 500, out_dir: str = "data", seed: int = SEED) -> N
                 "location": location,
                 "tenure_months": tenure,
             })
+
+        # Expose the synthetic input's known corruption profile for the app.
+        # This is generator-side metadata, never an inference feature.
+        quality["title_changed_pct"] = round(100 * quality["title_changed"] / len(nodes), 1)
+        quality["department_missing_pct"] = round(100 * quality["department_missing"] / len(nodes), 1)
+        quality["department_misclassified_pct"] = round(100 * quality["department_misclassified"] / len(nodes), 1)
+        quality["location_missing_pct"] = round(100 * quality["location_missing"] / len(nodes), 1)
+        quality["tenure_missing_pct"] = round(100 * quality["tenure_missing"] / len(nodes), 1)
+        meta["data_quality"] = quality
+        companies.append(meta)
 
     assert len(companies) >= 500, "The take-home dataset must contain at least 500 companies."
     assert all(int(c["employee_count"]) >= 100 for c in companies), "Every company must have at least 100 employees."
